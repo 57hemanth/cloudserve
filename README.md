@@ -8,6 +8,10 @@ This is a local capstone simulator: it sends no customer messages and changes no
 
 The current native setup uses Gemini, Prometheus and Grafana without Docker or Ollama. See [the native runbook](docs/NATIVE_RUNBOOK.md) for startup, credentials, verified results and the human completion steps. All 69 tests pass in both the existing and fresh dependency environments. Version 1.1 adds blind two-person review, a real effort log, a local presentation recorder and development-certified confidence ranges. [Completion evidence](docs/verification-round2/completion_summary.json) preserves the exact remaining limits.
 
+## Vercel branch
+
+This branch includes the authenticated Vercel deployment with shared Postgres and a read-only dense index. See [the Vercel runbook](docs/VERCEL_RUNBOOK.md) for deployment, access and operational limits. Native setup remains available below.
+
 ## Quick start
 
 Run these commands from the `cloudserve-support` directory. Use Python 3.11 and [uv](https://docs.astral.sh/uv/), or the pip alternative below.

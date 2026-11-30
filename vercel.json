@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "buildCommand": "python -m scripts.build_vercel",
+  "regions": [
+    "sin1"
+  ],
+  "functions": {
+    "app.py": {
+      "maxDuration": 180,
+      "includeFiles": ".deployment/**",
+      "excludeFiles": "{tests/**,evaluation/**,docs/**,engagement/**,submission/**,storage/**,.venv/**,.env*,tools/**,**/__pycache__/**}"
+    }
+  },
+  "git": {
+    "deploymentEnabled": false
+  }
+}

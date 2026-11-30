@@ -15,9 +15,10 @@ def main():
     args=ap.parse_args()
     submission=ROOT/'submission'
     code_zip=submission/'04_Source_Code/cloudserve-support.zip'
-    ignored={'.git','.venv','storage','__pycache__','.pytest_cache','submission','.env','.monitoring-token'}
+    ignored={'.git','.venv','.vercel','.vercel-venv','.deployment','storage','__pycache__','.pytest_cache','submission','.env','.monitoring-token'}
     def ignore(directory, names):
         omitted = set(names) & ignored
+        omitted.update(name for name in names if name.startswith('.env.') and name!='.env.example')
         if Path(directory) == ROOT/'evaluation':
             omitted.add('results')
         return omitted

@@ -66,3 +66,5 @@
 | D-05 | decision | Certify automatic confidence ranges using development evidence | FR-02, FR-04, NFR-02 | implemented; strict global target still unmet | 06-design/calibration-certificate.md |
 | CR-06 | revision | Add calibration certification before automatic replies | FR-02, FR-04 | implemented | 05-spec/revision-log.md |
 | CR-07 | revision | Native Gemini verification and genuine human evidence workflows | FR-05, FR-09, NFR-02 | implemented; human inputs pending | 05-spec/revision-log.md |
+
+| D-06 | Vercel runtime / Postgres persistence / immutable dense index | docs/VERCEL_RUNBOOK.md | FR-03, FR-07, FR-09 |

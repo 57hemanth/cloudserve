@@ -27,8 +27,8 @@ def create_app(config=settings, pipeline=None):
     @asynccontextmanager
     async def lifespan(app):
         app.state.pipeline = pipeline if pipeline is not None else Pipeline(config)
-        app.state.reviews = ReviewStore(config.decision_db)
-        app.state.effort = EffortStore(config.decision_db)
+        app.state.reviews = ReviewStore(config.decision_db,config.database_url)
+        app.state.effort = EffortStore(config.decision_db,config.database_url)
         yield
 
     app = FastAPI(title='CloudServe Support', version='1.1.0', lifespan=lifespan,
@@ -139,13 +139,15 @@ def create_app(config=settings, pipeline=None):
     def automation(change: Switch, request: Request):
         if not config.admin_token:
             raise HTTPException(403, 'ADMIN_TOKEN is required for operational changes; use the local kill-switch file otherwise')
-        config.kill_switch_file.parent.mkdir(parents=True, exist_ok=True)
-        if change.enabled:
-            config.kill_switch_file.unlink(missing_ok=True)
-        else:
-            config.kill_switch_file.touch()
         p = request.app.state.pipeline
         with p.store.connect() as db:
+            if config.database_url:
+                db.execute("INSERT INTO operational_settings VALUES ('automation_enabled',?) ON CONFLICT (key) DO UPDATE SET value=excluded.value",
+                           ('true' if change.enabled else 'false',))
+            else:
+                config.kill_switch_file.parent.mkdir(parents=True, exist_ok=True)
+                if change.enabled:config.kill_switch_file.unlink(missing_ok=True)
+                else:config.kill_switch_file.touch()
             db.execute('INSERT INTO control_events VALUES (?,?,?)',
                        (datetime.now(timezone.utc).isoformat(), 'enable' if change.enabled else 'disable', 'authenticated_admin'))
         return {'auto_respond_enabled':not config.kill_switch_active()}

@@ -32,9 +32,10 @@ class Pipeline:
         self.classifier = classifier if classifier is not None else TicketClassifier.load(config.model_dir)
         self.retriever = retriever if retriever is not None else Retriever(load_docs(config.data_dir / "documentation.json"), self.policy,
                                                                          use_dense=config.dense_retrieval_enabled,
-                                                                         chroma_path=config.chroma_path)
+                                                                         chroma_path=config.chroma_path,
+                                                                         readonly_index=config.readonly_dense_path)
         self.generator = generator if generator is not None else Generator(config)
-        self.store = store if store is not None else DecisionStore(config.decision_db)
+        self.store = store if store is not None else DecisionStore(config.decision_db, config.database_url)
         graph = StateGraph(State)
         graph.add_node("classify", lambda s: {"classification": self.classifier.classify(s["ticket"], self.policy["always_escalate_intents"])})
         graph.add_node("retrieve", lambda s: {"retrieval": self.retriever.search(s["ticket"].text, s["classification"].intent)})

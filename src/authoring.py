@@ -5,6 +5,7 @@ from datetime import date,datetime,timezone
 from pathlib import Path
 from typing import Literal
 from pydantic import BaseModel,ConfigDict,Field
+from .database import connect
 
 
 class EffortEntry(BaseModel):
@@ -18,17 +19,22 @@ class EffortEntry(BaseModel):
 
 
 class EffortStore:
-    def __init__(self,path: Path):
+    def __init__(self,path: Path,database_url: str=''):
         self.path=path
+        self.database_url=database_url
         with self.connect() as db:
             db.execute('''CREATE TABLE IF NOT EXISTS effort_entries (
                 entry_id TEXT PRIMARY KEY, recorded_at TEXT NOT NULL, work_date TEXT NOT NULL,
                 stage TEXT NOT NULL, task TEXT NOT NULL, actual_hours REAL NOT NULL, evidence TEXT NOT NULL)''')
 
-    def connect(self):return sqlite3.connect(self.path,timeout=15)
+    def connect(self):return connect(self.path,self.database_url)
 
     def add(self,entry: EffortEntry):
         with self.connect() as db:
+            if self.database_url:
+                db.execute('SELECT pg_advisory_xact_lock(hashtext(?))',(entry.work_date.isoformat(),))
+            else:
+                db.execute('BEGIN IMMEDIATE')
             hours=db.execute('SELECT coalesce(sum(actual_hours),0) FROM effort_entries WHERE work_date=?',
                              (entry.work_date.isoformat(),)).fetchone()[0]
             if hours+entry.actual_hours>24:raise ValueError('Recorded actual hours for one day cannot exceed 24')

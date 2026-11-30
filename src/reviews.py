@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from pydantic import BaseModel, ConfigDict, Field
 from sklearn.metrics import cohen_kappa_score
+from .database import connect
 
 
 class Review(BaseModel):
@@ -21,11 +22,11 @@ class Review(BaseModel):
 
 
 class ReviewStore:
-    def __init__(self,path: Path):
+    def __init__(self,path: Path,database_url: str=''):
         self.path=Path(path)
-        self.path.parent.mkdir(parents=True,exist_ok=True)
+        self.database_url=database_url
+        if not database_url:self.path.parent.mkdir(parents=True,exist_ok=True)
         with self.connect() as db:
-            db.execute('PRAGMA foreign_keys=ON')
             db.execute('CREATE TABLE IF NOT EXISTS reviewers (reviewer_id TEXT PRIMARY KEY, token_hash TEXT UNIQUE NOT NULL, created_at TEXT NOT NULL)')
             db.execute('''CREATE TABLE IF NOT EXISTS reviews (
                 decision_id TEXT NOT NULL, reviewer_id TEXT NOT NULL, created_at TEXT NOT NULL,
@@ -35,9 +36,7 @@ class ReviewStore:
                 FOREIGN KEY (reviewer_id) REFERENCES reviewers(reviewer_id))''')
 
     def connect(self):
-        db=sqlite3.connect(self.path,timeout=15)
-        db.execute('PRAGMA foreign_keys=ON')
-        return db
+        return connect(self.path,self.database_url)
 
     def provision(self,reviewer_id: str,token_file: Path):
         if not reviewer_id.strip() or len(reviewer_id)>100:
@@ -82,8 +81,8 @@ class ReviewStore:
             item=db.execute("SELECT payload FROM decisions WHERE decision_id=? AND action='auto_respond'",(review.decision_id,)).fetchone()
             if not item:raise ValueError('Review target is not an existing released reply')
             db.execute('INSERT INTO reviews VALUES (?,?,?,?,?,?,?,?,?)',(
-                review.decision_id,reviewer_id,datetime.now(timezone.utc).isoformat(),review.supported,review.correct,
-                review.completeness,review.tone,review.notes,review.human_attestation))
+                review.decision_id,reviewer_id,datetime.now(timezone.utc).isoformat(),int(review.supported),int(review.correct),
+                review.completeness,review.tone,review.notes,int(review.human_attestation)))
 
     def summary(self,run_id: str,min_pairs: int=50):
         with self.connect() as db:

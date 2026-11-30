@@ -1,0 +1,14 @@
+.git
+.venv
+.vercel-venv
+.env
+.env.*
+storage
+submission
+docs
+engagement
+evaluation/results
+.pytest_cache
+**/__pycache__
+.DS_Store
+.deployment

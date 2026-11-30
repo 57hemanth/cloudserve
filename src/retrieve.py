@@ -72,6 +72,7 @@ class Retriever:
         strategy: str = "section",
         use_dense: bool = True,
         chroma_path: Path | None = None,
+        readonly_index: Path | None = None,
     ):
         self.docs = {d["doc_id"]: d for d in docs}
         self.policy = policy
@@ -87,6 +88,7 @@ class Retriever:
         self.by_id = {c.chunk_id: c for c in self.chunks}
         self.bm25 = BM25([content_terms(c.embed_text) for c in self.chunks])
         self.collection = None
+        self.readonly_index=readonly_index
         self.dense_error = ""
         self._dense_cache: dict[str, dict[str, float]] = {}
         if use_dense:
@@ -106,6 +108,9 @@ class Retriever:
         return h.hexdigest()[:16]
 
     def _open_collection(self, path: Path):
+        if self.readonly_index:
+            from .readonly_dense import ReadOnlyCollection
+            return ReadOnlyCollection(self.readonly_index,self.chunks,self._corpus_hash())
         import chromadb
         from chromadb.config import Settings as ChromaSettings
         from chromadb.utils.embedding_functions import DefaultEmbeddingFunction

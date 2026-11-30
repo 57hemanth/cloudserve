@@ -61,6 +61,8 @@ PROVIDERS = {
 
 @dataclass
 class Settings:
+    database_url: str = field(default_factory=lambda: _env('DATABASE_URL'))
+    readonly_dense_path: Path | None = None
     # paths
     data_dir: Path = field(default_factory=lambda: _path("DATA_DIR", "data"))
     storage_dir: Path = field(default_factory=lambda: _path("STORAGE_DIR", "storage"))
@@ -124,6 +126,11 @@ class Settings:
 
     def kill_switch_active(self) -> bool:
         """Checked per ticket, so it takes effect without a restart or deployment."""
+        if self.database_url:
+            from .database import connect
+            with connect(self.decision_db,self.database_url) as db:
+                row=db.execute("SELECT value FROM operational_settings WHERE key='automation_enabled'").fetchone()
+            return not self.auto_respond_enabled or (row is not None and row[0]!='true')
         return (not self.auto_respond_enabled) or self.kill_switch_file.exists()
 
     def ensure_dirs(self) -> None:

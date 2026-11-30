@@ -101,7 +101,7 @@ def metrics(records, outcomes, store, run_id, policy=None):
                        'pii_outbound_occurrences': pii, 'guardrail_activations': dict(blocks),
                        'unsafe_auto_ticket_ids': unsafe, 'gold_escalation_auto_ticket_ids': wrong_route,
                        'calibration_bands': bands, 'calibration_ece': ece, 'calibration_max_gap': max_gap,
-                       'fairness': group_report, 'human_review': ReviewStore(store.path).summary(run_id),
+                       'fairness': group_report, 'human_review': ReviewStore(store.path,getattr(store,'database_url','')).summary(run_id),
                        'calibration_evidence': certify_bands(bands),
                        'automatic_confidence_certification': {
                            'certificate_present': certificate is not None,

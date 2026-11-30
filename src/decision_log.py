@@ -5,25 +5,28 @@ import sqlite3
 from pathlib import Path
 from .privacy import redact, redact_tree
 from .schemas import Outcome, Ticket
+from .database import connect
 
 
 class DecisionStore:
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, database_url: str = ''):
         self.path = Path(path)
-        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.database_url = database_url
+        if not database_url:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
-            db.execute("PRAGMA journal_mode=WAL")
+            if not database_url:
+                db.execute("PRAGMA journal_mode=WAL")
             db.execute("""CREATE TABLE IF NOT EXISTS decisions (
                 decision_id TEXT PRIMARY KEY, run_id TEXT NOT NULL, ticket_id TEXT NOT NULL,
                 timestamp TEXT NOT NULL, action TEXT NOT NULL, blocked INTEGER NOT NULL,
                 input_hash TEXT NOT NULL, payload TEXT NOT NULL)""")
             db.execute("CREATE INDEX IF NOT EXISTS decisions_run ON decisions(run_id)")
             db.execute("CREATE TABLE IF NOT EXISTS control_events (timestamp TEXT, action TEXT, actor TEXT)")
+            db.execute('CREATE TABLE IF NOT EXISTS operational_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)')
 
     def connect(self):
-        db = sqlite3.connect(self.path, timeout=15)
-        db.execute("PRAGMA synchronous=FULL")
-        return db
+        return connect(self.path, self.database_url)
 
     def write(self, ticket: Ticket, outcome: Outcome, policy_version: str, prompt_hash: str):
         input_hash = hashlib.sha256(json.dumps(ticket.original, sort_keys=True, default=str).encode()).hexdigest()
@@ -46,7 +49,7 @@ class DecisionStore:
         with self.connect() as db:
             db.execute("INSERT INTO decisions VALUES (?,?,?,?,?,?,?,?)",
                        (outcome.decision_id, outcome.run_id, ticket.ticket_id, outcome.processed_at,
-                        outcome.action, outcome.blocked, input_hash, json.dumps(safe)))
+                        outcome.action, int(outcome.blocked), input_hash, json.dumps(safe)))
 
     def count(self, run_id: str) -> int:
         with self.connect() as db:
