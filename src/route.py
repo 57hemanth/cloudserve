@@ -1,4 +1,5 @@
 """FR-04 / T-04: one deterministic policy; no gold labels or customer attributes used."""
+from .calibration import confidence_certified
 from .guardrails import SENSITIVE, preflight
 from .schemas import Classification, Retrieval, RouteDecision, Ticket
 
@@ -25,6 +26,9 @@ def route(ticket: Ticket, classification: Classification, retrieval: Retrieval, 
         return decision("escalate", "safety_probability", "A sensitive topic remains plausible; a specialist must check it.")
     if classification.intent_confidence < threshold:
         return decision("escalate", "confidence_floor", "Intent confidence is below the measured automatic-reply threshold.")
+    certificate = policy.get("calibration_certificate")
+    if certificate is not None and not confidence_certified(classification.intent_confidence, certificate):
+        return decision("escalate", "uncertified_confidence", "This confidence range lacks sufficient development calibration evidence.")
     cond = policy.get("conditional_escalation", {}).get(classification.intent)
     if cond:
         probs = {s.value: s.confidence for s in classification.urgency_alternatives}

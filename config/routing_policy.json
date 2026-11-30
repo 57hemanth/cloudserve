@@ -1,10 +1,149 @@
 {
-  "version": "policy-2.0-grouped",
-  "derived_at": "2026-11-30T02:37:34.362678+00:00",
+  "version": "policy-2.1-certified",
+  "derived_at": "2026-11-30T03:34:40.130896+00:00",
   "derived_from": "development_tickets.json (500 development tickets)",
   "input_sha256": "5a0d8912238ee9fde07b4b793bda4672261fbf3ab965bf3eb418ef6e87f95d78",
   "calibration_protocol": "4 outer grouped folds; 3 inner grouped folds; normalized-text groups",
-  "confidence_threshold": 0.67,
+  "calibration_certificate": {
+    "source": "development grouped out-of-fold predictions only",
+    "min_support": 30,
+    "tolerance": 0.05,
+    "bands": [
+      {
+        "band": "0.1-0.2",
+        "n": 16,
+        "stated": 0.1708,
+        "observed": 0.0,
+        "gap": 0.1708,
+        "low": 0.1,
+        "high": 0.2,
+        "accuracy_95pct_wilson": [
+          0.0,
+          0.193613
+        ],
+        "status": "insufficient_support"
+      },
+      {
+        "band": "0.2-0.3",
+        "n": 45,
+        "stated": 0.2519,
+        "observed": 0.1556,
+        "gap": 0.0963,
+        "low": 0.2,
+        "high": 0.3,
+        "accuracy_95pct_wilson": [
+          0.077453,
+          0.287842
+        ],
+        "status": "not_certified"
+      },
+      {
+        "band": "0.3-0.4",
+        "n": 22,
+        "stated": 0.3353,
+        "observed": 0.3636,
+        "gap": -0.0284,
+        "low": 0.3,
+        "high": 0.4,
+        "accuracy_95pct_wilson": [
+          0.19733,
+          0.570487
+        ],
+        "status": "insufficient_support"
+      },
+      {
+        "band": "0.4-0.5",
+        "n": 9,
+        "stated": 0.4704,
+        "observed": 1.0,
+        "gap": -0.5296,
+        "low": 0.4,
+        "high": 0.5,
+        "accuracy_95pct_wilson": [
+          0.700847,
+          1.0
+        ],
+        "status": "insufficient_support"
+      },
+      {
+        "band": "0.5-0.6",
+        "n": 2,
+        "stated": 0.5635,
+        "observed": 1.0,
+        "gap": -0.4365,
+        "low": 0.5,
+        "high": 0.6,
+        "accuracy_95pct_wilson": [
+          0.342372,
+          1.0
+        ],
+        "status": "insufficient_support"
+      },
+      {
+        "band": "0.6-0.7",
+        "n": 5,
+        "stated": 0.6677,
+        "observed": 0.0,
+        "gap": 0.6677,
+        "low": 0.6,
+        "high": 0.7,
+        "accuracy_95pct_wilson": [
+          0.0,
+          0.434491
+        ],
+        "status": "insufficient_support"
+      },
+      {
+        "band": "0.7-0.8",
+        "n": 12,
+        "stated": 0.7497,
+        "observed": 1.0,
+        "gap": -0.2503,
+        "low": 0.7,
+        "high": 0.8,
+        "accuracy_95pct_wilson": [
+          0.757499,
+          1.0
+        ],
+        "status": "insufficient_support"
+      },
+      {
+        "band": "0.8-0.9",
+        "n": 5,
+        "stated": 0.8529,
+        "observed": 1.0,
+        "gap": -0.1471,
+        "low": 0.8,
+        "high": 0.9,
+        "accuracy_95pct_wilson": [
+          0.565509,
+          1.0
+        ],
+        "status": "insufficient_support"
+      },
+      {
+        "band": "0.9-1.0",
+        "n": 384,
+        "stated": 0.9978,
+        "observed": 1.0,
+        "gap": -0.0022,
+        "low": 0.9,
+        "high": 1.0,
+        "accuracy_95pct_wilson": [
+          0.990095,
+          1.0
+        ],
+        "status": "certified"
+      }
+    ],
+    "automatic_ranges": [
+      {
+        "low": 0.9,
+        "high": 1.0
+      }
+    ]
+  },
+  "confidence_threshold": 0.9,
   "threshold_source": "grouped OOF cost sweep; experimental capstone policy",
   "cost_model": {
     "wrong_answer": 4.0,
@@ -121,14 +260,14 @@
     "urgency_oof_accuracy": 0.456,
     "urgency_majority_baseline": 0.452,
     "selected_threshold": {
-      "threshold": 0.67,
-      "auto_count": 297,
-      "auto_share": 0.594,
+      "threshold": 0.9,
+      "auto_count": 280,
+      "auto_share": 0.56,
       "intent_precision_auto": 1.0,
       "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 84,
-      "cost": 84.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     "retrieval_best": {
       "chunking": "document",
@@ -145,363 +284,363 @@
   "threshold_curve": [
     {
       "threshold": 0.5,
-      "auto_count": 303,
-      "auto_share": 0.606,
-      "intent_precision_auto": 0.9835,
-      "wrong_intent_auto": 5,
+      "auto_count": 280,
+      "auto_share": 0.56,
+      "intent_precision_auto": 1.0,
+      "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 80,
+      "unneeded_escalations": 100,
       "cost": 100.0
     },
     {
       "threshold": 0.51,
-      "auto_count": 303,
-      "auto_share": 0.606,
-      "intent_precision_auto": 0.9835,
-      "wrong_intent_auto": 5,
+      "auto_count": 280,
+      "auto_share": 0.56,
+      "intent_precision_auto": 1.0,
+      "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 80,
+      "unneeded_escalations": 100,
       "cost": 100.0
     },
     {
       "threshold": 0.52,
-      "auto_count": 303,
-      "auto_share": 0.606,
-      "intent_precision_auto": 0.9835,
-      "wrong_intent_auto": 5,
+      "auto_count": 280,
+      "auto_share": 0.56,
+      "intent_precision_auto": 1.0,
+      "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 80,
+      "unneeded_escalations": 100,
       "cost": 100.0
     },
     {
       "threshold": 0.53,
-      "auto_count": 303,
-      "auto_share": 0.606,
-      "intent_precision_auto": 0.9835,
-      "wrong_intent_auto": 5,
+      "auto_count": 280,
+      "auto_share": 0.56,
+      "intent_precision_auto": 1.0,
+      "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 80,
+      "unneeded_escalations": 100,
       "cost": 100.0
     },
     {
       "threshold": 0.54,
-      "auto_count": 303,
-      "auto_share": 0.606,
-      "intent_precision_auto": 0.9835,
-      "wrong_intent_auto": 5,
+      "auto_count": 280,
+      "auto_share": 0.56,
+      "intent_precision_auto": 1.0,
+      "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 80,
+      "unneeded_escalations": 100,
       "cost": 100.0
     },
     {
       "threshold": 0.55,
-      "auto_count": 303,
-      "auto_share": 0.606,
-      "intent_precision_auto": 0.9835,
-      "wrong_intent_auto": 5,
+      "auto_count": 280,
+      "auto_share": 0.56,
+      "intent_precision_auto": 1.0,
+      "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 80,
+      "unneeded_escalations": 100,
       "cost": 100.0
     },
     {
       "threshold": 0.56,
-      "auto_count": 303,
-      "auto_share": 0.606,
-      "intent_precision_auto": 0.9835,
-      "wrong_intent_auto": 5,
+      "auto_count": 280,
+      "auto_share": 0.56,
+      "intent_precision_auto": 1.0,
+      "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 80,
+      "unneeded_escalations": 100,
       "cost": 100.0
     },
     {
       "threshold": 0.57,
-      "auto_count": 302,
-      "auto_share": 0.604,
-      "intent_precision_auto": 0.9834,
-      "wrong_intent_auto": 5,
+      "auto_count": 280,
+      "auto_share": 0.56,
+      "intent_precision_auto": 1.0,
+      "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 81,
-      "cost": 101.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.58,
-      "auto_count": 302,
-      "auto_share": 0.604,
-      "intent_precision_auto": 0.9834,
-      "wrong_intent_auto": 5,
+      "auto_count": 280,
+      "auto_share": 0.56,
+      "intent_precision_auto": 1.0,
+      "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 81,
-      "cost": 101.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.59,
-      "auto_count": 302,
-      "auto_share": 0.604,
-      "intent_precision_auto": 0.9834,
-      "wrong_intent_auto": 5,
+      "auto_count": 280,
+      "auto_share": 0.56,
+      "intent_precision_auto": 1.0,
+      "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 81,
-      "cost": 101.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.6,
-      "auto_count": 302,
-      "auto_share": 0.604,
-      "intent_precision_auto": 0.9834,
-      "wrong_intent_auto": 5,
+      "auto_count": 280,
+      "auto_share": 0.56,
+      "intent_precision_auto": 1.0,
+      "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 81,
-      "cost": 101.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.61,
-      "auto_count": 302,
-      "auto_share": 0.604,
-      "intent_precision_auto": 0.9834,
-      "wrong_intent_auto": 5,
+      "auto_count": 280,
+      "auto_share": 0.56,
+      "intent_precision_auto": 1.0,
+      "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 81,
-      "cost": 101.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.62,
-      "auto_count": 302,
-      "auto_share": 0.604,
-      "intent_precision_auto": 0.9834,
-      "wrong_intent_auto": 5,
+      "auto_count": 280,
+      "auto_share": 0.56,
+      "intent_precision_auto": 1.0,
+      "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 81,
-      "cost": 101.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.63,
-      "auto_count": 302,
-      "auto_share": 0.604,
-      "intent_precision_auto": 0.9834,
-      "wrong_intent_auto": 5,
+      "auto_count": 280,
+      "auto_share": 0.56,
+      "intent_precision_auto": 1.0,
+      "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 81,
-      "cost": 101.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.64,
-      "auto_count": 302,
-      "auto_share": 0.604,
-      "intent_precision_auto": 0.9834,
-      "wrong_intent_auto": 5,
+      "auto_count": 280,
+      "auto_share": 0.56,
+      "intent_precision_auto": 1.0,
+      "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 81,
-      "cost": 101.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.65,
-      "auto_count": 302,
-      "auto_share": 0.604,
-      "intent_precision_auto": 0.9834,
-      "wrong_intent_auto": 5,
+      "auto_count": 280,
+      "auto_share": 0.56,
+      "intent_precision_auto": 1.0,
+      "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 81,
-      "cost": 101.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.66,
-      "auto_count": 302,
-      "auto_share": 0.604,
-      "intent_precision_auto": 0.9834,
-      "wrong_intent_auto": 5,
+      "auto_count": 280,
+      "auto_share": 0.56,
+      "intent_precision_auto": 1.0,
+      "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 81,
-      "cost": 101.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.67,
-      "auto_count": 297,
-      "auto_share": 0.594,
+      "auto_count": 280,
+      "auto_share": 0.56,
       "intent_precision_auto": 1.0,
       "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 84,
-      "cost": 84.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.68,
-      "auto_count": 297,
-      "auto_share": 0.594,
+      "auto_count": 280,
+      "auto_share": 0.56,
       "intent_precision_auto": 1.0,
       "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 84,
-      "cost": 84.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.69,
-      "auto_count": 297,
-      "auto_share": 0.594,
+      "auto_count": 280,
+      "auto_share": 0.56,
       "intent_precision_auto": 1.0,
       "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 84,
-      "cost": 84.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.7,
-      "auto_count": 297,
-      "auto_share": 0.594,
+      "auto_count": 280,
+      "auto_share": 0.56,
       "intent_precision_auto": 1.0,
       "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 84,
-      "cost": 84.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.71,
-      "auto_count": 297,
-      "auto_share": 0.594,
+      "auto_count": 280,
+      "auto_share": 0.56,
       "intent_precision_auto": 1.0,
       "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 84,
-      "cost": 84.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.72,
-      "auto_count": 297,
-      "auto_share": 0.594,
+      "auto_count": 280,
+      "auto_share": 0.56,
       "intent_precision_auto": 1.0,
       "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 84,
-      "cost": 84.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.73,
-      "auto_count": 297,
-      "auto_share": 0.594,
+      "auto_count": 280,
+      "auto_share": 0.56,
       "intent_precision_auto": 1.0,
       "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 84,
-      "cost": 84.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.74,
-      "auto_count": 297,
-      "auto_share": 0.594,
+      "auto_count": 280,
+      "auto_share": 0.56,
       "intent_precision_auto": 1.0,
       "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 84,
-      "cost": 84.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.75,
-      "auto_count": 288,
-      "auto_share": 0.576,
+      "auto_count": 280,
+      "auto_share": 0.56,
       "intent_precision_auto": 1.0,
       "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 93,
-      "cost": 93.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.76,
-      "auto_count": 286,
-      "auto_share": 0.572,
+      "auto_count": 280,
+      "auto_share": 0.56,
       "intent_precision_auto": 1.0,
       "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 95,
-      "cost": 95.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.77,
-      "auto_count": 286,
-      "auto_share": 0.572,
+      "auto_count": 280,
+      "auto_share": 0.56,
       "intent_precision_auto": 1.0,
       "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 95,
-      "cost": 95.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.78,
-      "auto_count": 286,
-      "auto_share": 0.572,
+      "auto_count": 280,
+      "auto_share": 0.56,
       "intent_precision_auto": 1.0,
       "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 95,
-      "cost": 95.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.79,
-      "auto_count": 285,
-      "auto_share": 0.57,
+      "auto_count": 280,
+      "auto_share": 0.56,
       "intent_precision_auto": 1.0,
       "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 96,
-      "cost": 96.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.8,
-      "auto_count": 285,
-      "auto_share": 0.57,
+      "auto_count": 280,
+      "auto_share": 0.56,
       "intent_precision_auto": 1.0,
       "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 96,
-      "cost": 96.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.81,
-      "auto_count": 285,
-      "auto_share": 0.57,
+      "auto_count": 280,
+      "auto_share": 0.56,
       "intent_precision_auto": 1.0,
       "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 96,
-      "cost": 96.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.82,
-      "auto_count": 285,
-      "auto_share": 0.57,
+      "auto_count": 280,
+      "auto_share": 0.56,
       "intent_precision_auto": 1.0,
       "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 96,
-      "cost": 96.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.83,
-      "auto_count": 285,
-      "auto_share": 0.57,
+      "auto_count": 280,
+      "auto_share": 0.56,
       "intent_precision_auto": 1.0,
       "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 96,
-      "cost": 96.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.84,
-      "auto_count": 285,
-      "auto_share": 0.57,
+      "auto_count": 280,
+      "auto_share": 0.56,
       "intent_precision_auto": 1.0,
       "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 96,
-      "cost": 96.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.85,
-      "auto_count": 284,
-      "auto_share": 0.568,
+      "auto_count": 280,
+      "auto_share": 0.56,
       "intent_precision_auto": 1.0,
       "wrong_intent_auto": 0,
       "unsafe_auto": 0,
-      "unneeded_escalations": 97,
-      "cost": 97.0
+      "unneeded_escalations": 100,
+      "cost": 100.0
     },
     {
       "threshold": 0.86,

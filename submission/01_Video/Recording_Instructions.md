@@ -11,3 +11,7 @@ A genuine author-on-camera video is still required. No video or fictional presen
 18-20: summarize CR-01 to CR-05, human-review needs and the gated pilot; declare Codex assistance.
 
 For a live failure, show saved manifests and test output rather than debugging for more than 30 seconds. Check font size, audio and notifications before recording. Never show credentials. The local demonstration server is on port 8011 because 8000 was occupied. A clean machine uses default port 8000 unless API_PORT is changed.
+
+## Native recording workspace update
+
+Open http://127.0.0.1:8011/record for the local screen/camera/microphone recording studio. It uploads nothing and requires your own browser permission and real presentation. Keep it visible in a second window. WebM can be converted using `python -m scripts.convert_recording`. The new measured Gemini run is 80/80, 56 replies, 24 escalations, one actual grounding block (VAL-0077), p95 2.833s; explain that this is validation run 2 and that the strict sparse-band calibration/human-review gates remain unmet. The report addendum and docs/verification-round2 carry the measured current evidence.

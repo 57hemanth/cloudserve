@@ -11,6 +11,11 @@ from .config import ROOT, settings
 from .pipeline import Pipeline
 from .privacy import redact_tree
 from .schemas import Outcome
+from .reviews import Review, ReviewStore
+from .authoring import EffortEntry, EffortStore
+import csv
+import io
+import sqlite3
 
 
 class Switch(BaseModel):
@@ -22,9 +27,11 @@ def create_app(config=settings, pipeline=None):
     @asynccontextmanager
     async def lifespan(app):
         app.state.pipeline = pipeline if pipeline is not None else Pipeline(config)
+        app.state.reviews = ReviewStore(config.decision_db)
+        app.state.effort = EffortStore(config.decision_db)
         yield
 
-    app = FastAPI(title='CloudServe Support', version='1.0.0', lifespan=lifespan,
+    app = FastAPI(title='CloudServe Support', version='1.1.0', lifespan=lifespan,
                   description='Local support decision simulator. No customer messages or account actions are executed.')
 
     def authorize(request: Request):
@@ -35,9 +42,69 @@ def create_app(config=settings, pipeline=None):
         elif request.client and request.client.host not in {'127.0.0.1','::1','testclient','localhost'}:
             raise HTTPException(403, 'Set ADMIN_TOKEN before allowing non-loopback clients')
 
+    def reviewer(request: Request):
+        token=request.headers.get('authorization','').removeprefix('Bearer ')
+        identity=request.app.state.reviews.identity(token)
+        if not identity:raise HTTPException(401,'Valid reviewer bearer token required')
+        return identity
+
     @app.get('/', response_class=HTMLResponse)
     def home():
         return (ROOT/'static/index.html').read_text()
+
+    @app.get('/review', response_class=HTMLResponse)
+    def review_page():
+        return (ROOT/'static/review.html').read_text()
+
+    @app.get('/author', response_class=HTMLResponse)
+    def author_page():
+        return (ROOT/'static/author.html').read_text()
+
+    @app.get('/record', response_class=HTMLResponse)
+    def record_page():
+        return (ROOT/'static/record.html').read_text()
+
+    @app.get('/author/effort', dependencies=[Depends(authorize)])
+    def effort_report(request: Request):
+        if not config.admin_token:raise HTTPException(403,'Configure ADMIN_TOKEN before managing author records')
+        return request.app.state.effort.report()
+
+    @app.post('/author/effort', dependencies=[Depends(authorize)], status_code=201)
+    def add_effort(entry: EffortEntry, request: Request):
+        if not config.admin_token:raise HTTPException(403,'Configure ADMIN_TOKEN before managing author records')
+        try:identifier=request.app.state.effort.add(entry)
+        except ValueError as exc:raise HTTPException(422,str(exc)) from None
+        return {'entry_id':identifier,'saved':True}
+
+    @app.get('/author/effort.csv', dependencies=[Depends(authorize)])
+    def effort_csv(request: Request):
+        if not config.admin_token:raise HTTPException(403,'Configure ADMIN_TOKEN before managing author records')
+        report=request.app.state.effort.report();buffer=io.StringIO()
+        columns=['work_date','stage','task','actual_hours','evidence','recorded_at']
+        writer=csv.DictWriter(buffer,fieldnames=columns,extrasaction='ignore',lineterminator='\n')
+        writer.writeheader();writer.writerows(report['entries'])
+        return Response(buffer.getvalue(),media_type='text/csv',headers={'Content-Disposition':'attachment; filename="effort-log.csv"'})
+
+    @app.get('/reviews/runs')
+    def review_runs(request: Request, identity=Depends(reviewer)):
+        return {'reviewer_id':identity,'runs':request.app.state.reviews.runs()}
+
+    @app.get('/reviews/items')
+    def review_items(run_id: str, request: Request, identity=Depends(reviewer)):
+        return {'reviewer_id':identity,'items':request.app.state.reviews.items(run_id,identity)}
+
+    @app.post('/reviews', status_code=201)
+    def submit_review(review: Review, request: Request, identity=Depends(reviewer)):
+        try:request.app.state.reviews.submit(identity,review)
+        except sqlite3.IntegrityError:raise HTTPException(409,'This reviewer already submitted a judgment for this decision') from None
+        except ValueError as exc:raise HTTPException(422,str(exc)) from None
+        return {'saved':True,'reviewer_id':identity,'decision_id':review.decision_id}
+
+    @app.get('/reviews/summary', dependencies=[Depends(authorize)])
+    def review_summary(run_id: str, request: Request):
+        # Summaries are for the operator, not reviewers, so judgments remain blind.
+        if not config.admin_token:raise HTTPException(403,'Configure ADMIN_TOKEN before reading review summaries')
+        return request.app.state.reviews.summary(run_id)
 
     @app.get('/health')
     def health(request: Request):

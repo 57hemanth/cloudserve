@@ -6,3 +6,5 @@
 | PR-02 v1.0 | One schema repair | build | FR-05, FR-06 | Configured provider | Original data envelope | ReplyPayload JSON | T-10 | Repair can fail and must escalate | No raw prior output promoted to system instructions | prompts/build/repair.md | active |
 
 Version 1.0 on 2026-11-30: initial structured source-span task. Actual live-provider example runs have not been made without a configured credential; transport doubles exercise the runtime contract.
+
+Completion round 2: PR-01/PR-02 v1.0 were exercised against real Gemini 3.5 Flash Lite on two development cases and the complete 80-ticket confirmation, with unchanged grounding guards. Evidence: docs/verification-round2/gemini_smoke_current.json and gemini-validation/. No prompt text was retuned on validation. One unsupported draft was correctly blocked in the full run.

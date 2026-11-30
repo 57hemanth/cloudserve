@@ -1,0 +1,199 @@
+{
+  "split": "development only",
+  "decision": "Retain temperature scaling: lower ECE than both alternatives. Add evidence-backed calibration certification to routing rather than tuning against validation.",
+  "candidates": [
+    {
+      "method": "nested_grouped_temperature",
+      "accuracy": 0.854,
+      "ece": 0.042505799999999996,
+      "bands": [
+        {
+          "band": "0.1-0.2",
+          "n": 16,
+          "stated": 0.1708,
+          "observed": 0.0,
+          "gap": 0.1708
+        },
+        {
+          "band": "0.2-0.3",
+          "n": 45,
+          "stated": 0.2519,
+          "observed": 0.1556,
+          "gap": 0.0963
+        },
+        {
+          "band": "0.3-0.4",
+          "n": 22,
+          "stated": 0.3353,
+          "observed": 0.3636,
+          "gap": -0.0284
+        },
+        {
+          "band": "0.4-0.5",
+          "n": 9,
+          "stated": 0.4704,
+          "observed": 1.0,
+          "gap": -0.5296
+        },
+        {
+          "band": "0.5-0.6",
+          "n": 2,
+          "stated": 0.5635,
+          "observed": 1.0,
+          "gap": -0.4365
+        },
+        {
+          "band": "0.6-0.7",
+          "n": 5,
+          "stated": 0.6677,
+          "observed": 0.0,
+          "gap": 0.6677
+        },
+        {
+          "band": "0.7-0.8",
+          "n": 12,
+          "stated": 0.7497,
+          "observed": 1.0,
+          "gap": -0.2503
+        },
+        {
+          "band": "0.8-0.9",
+          "n": 5,
+          "stated": 0.8529,
+          "observed": 1.0,
+          "gap": -0.1471
+        },
+        {
+          "band": "0.9-1.0",
+          "n": 384,
+          "stated": 0.9978,
+          "observed": 1.0,
+          "gap": -0.0022
+        }
+      ]
+    },
+    {
+      "method": "isotonic",
+      "accuracy": 0.876,
+      "ece": 0.0721994,
+      "brier": 0.22612458772240007,
+      "bands": [
+        {
+          "band": "0.3-0.4",
+          "n": 9,
+          "stated": 0.3341,
+          "observed": 0.3333,
+          "gap": 0.0008
+        },
+        {
+          "band": "0.4-0.5",
+          "n": 25,
+          "stated": 0.4621,
+          "observed": 0.44,
+          "gap": 0.0221
+        },
+        {
+          "band": "0.5-0.6",
+          "n": 22,
+          "stated": 0.5736,
+          "observed": 0.5909,
+          "gap": -0.0173
+        },
+        {
+          "band": "0.6-0.7",
+          "n": 48,
+          "stated": 0.6626,
+          "observed": 0.8125,
+          "gap": -0.1499
+        },
+        {
+          "band": "0.7-0.8",
+          "n": 118,
+          "stated": 0.7474,
+          "observed": 0.8729,
+          "gap": -0.1255
+        },
+        {
+          "band": "0.8-0.9",
+          "n": 91,
+          "stated": 0.8559,
+          "observed": 0.9121,
+          "gap": -0.0562
+        },
+        {
+          "band": "0.9-1.0",
+          "n": 187,
+          "stated": 0.9516,
+          "observed": 0.9947,
+          "gap": -0.043
+        }
+      ],
+      "seconds": 2.032295500001055
+    },
+    {
+      "method": "sigmoid",
+      "accuracy": 0.838,
+      "ece": 0.1845292,
+      "brier": 0.23912284911251558,
+      "bands": [
+        {
+          "band": "0.1-0.2",
+          "n": 24,
+          "stated": 0.1888,
+          "observed": 0.0,
+          "gap": 0.1888
+        },
+        {
+          "band": "0.2-0.3",
+          "n": 25,
+          "stated": 0.232,
+          "observed": 0.4,
+          "gap": -0.168
+        },
+        {
+          "band": "0.3-0.4",
+          "n": 12,
+          "stated": 0.3417,
+          "observed": 0.1667,
+          "gap": 0.175
+        },
+        {
+          "band": "0.4-0.5",
+          "n": 30,
+          "stated": 0.4428,
+          "observed": 0.4,
+          "gap": 0.0428
+        },
+        {
+          "band": "0.5-0.6",
+          "n": 14,
+          "stated": 0.5476,
+          "observed": 0.3571,
+          "gap": 0.1905
+        },
+        {
+          "band": "0.6-0.7",
+          "n": 40,
+          "stated": 0.6653,
+          "observed": 0.875,
+          "gap": -0.2097
+        },
+        {
+          "band": "0.7-0.8",
+          "n": 111,
+          "stated": 0.7532,
+          "observed": 1.0,
+          "gap": -0.2468
+        },
+        {
+          "band": "0.8-0.9",
+          "n": 244,
+          "stated": 0.8291,
+          "observed": 1.0,
+          "gap": -0.1709
+        }
+      ],
+      "seconds": 1.9781167089968221
+    }
+  ]
+}

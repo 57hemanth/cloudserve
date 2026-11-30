@@ -1,0 +1,240 @@
+ticket_id,response,reviewer_1_supported,reviewer_2_supported,reviewer_1_score,reviewer_2_score,notes
+VAL-0001,"Automated support reply based on CloudServe documentation.
+
+1. Check the API keys page for the key's status and expiry. Revoked and expired keys are listed with the date and the user who acted. [DOC-AUTH-004#all]
+2. Review the scopes attached to the key. Read-only keys cannot write, and project-scoped keys cannot reach organisation endpoints. [DOC-AUTH-004#all]
+3. To rotate without downtime, create the replacement key first, deploy it, confirm traffic has moved, then revoke the old key. [DOC-AUTH-004#all]
+4. If a key has been exposed publicly, revoke it immediately rather than waiting for the rotation window. [DOC-AUTH-004#all]",,,,,
+VAL-0004,"Automated support reply based on CloudServe documentation.
+
+1. Ask the user to check that automatic time synchronisation is enabled on the device generating the code. Drift is the most common cause by a wide margin. [DOC-AUTH-002#all]",,,,,
+VAL-0005,"Automated support reply based on CloudServe documentation.
+
+Cursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint. [DOC-API-002#all]",,,,,
+VAL-0006,"Automated support reply based on CloudServe documentation.
+
+2. Clear cookies for the CloudServe domain, or open a private browsing window, then attempt the login again. [DOC-AUTH-001#all]",,,,,
+VAL-0008,"Automated support reply based on CloudServe documentation.
+
+1. Check the effective permissions view for the user, which resolves direct roles and group memberships together. [DOC-ACCT-001#all]",,,,,
+VAL-0010,"Automated support reply based on CloudServe documentation.
+
+1. Open the usage breakdown for the period, which itemises charges by service and by environment. [DOC-BILL-001#all]
+2. Look for resources in staging or development environments, which are billed at the same rate as production. [DOC-BILL-001#all]
+3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date. [DOC-BILL-001#all]
+4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it. [DOC-BILL-001#all]",,,,,
+VAL-0011,"Automated support reply based on CloudServe documentation.
+
+1. Open the revisions page for the service and identify the last revision that was healthy. [DOC-DEPLOY-002#all]
+2. Select roll back on that revision. Traffic moves within roughly thirty seconds and no rebuild takes place. [DOC-DEPLOY-002#all]
+3. If the release included a database migration, roll the migration back before the service, or the older code will encounter a schema it does not expect. [DOC-DEPLOY-002#all]
+4. Record the incident and the reason for the rollback before deploying a fix, while the detail is still fresh. [DOC-DEPLOY-002#all]",,,,,
+VAL-0012,"Automated support reply based on CloudServe documentation.
+
+1. Open the revisions page for the service and identify the last revision that was healthy. [DOC-DEPLOY-002#all]
+2. Select roll back on that revision. Traffic moves within roughly thirty seconds and no rebuild takes place. [DOC-DEPLOY-002#all]
+3. If the release included a database migration, roll the migration back before the service, or the older code will encounter a schema it does not expect. [DOC-DEPLOY-002#all]
+4. Record the incident and the reason for the rollback before deploying a fix, while the detail is still fresh. [DOC-DEPLOY-002#all]",,,,,
+VAL-0013,"Automated support reply based on CloudServe documentation.
+
+1. Open the usage breakdown for the period, which itemises charges by service and by environment. [DOC-BILL-001#all]
+2. Look for resources in staging or development environments, which are billed at the same rate as production. [DOC-BILL-001#all]
+3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date. [DOC-BILL-001#all]
+4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it. [DOC-BILL-001#all]",,,,,
+VAL-0014,"Automated support reply based on CloudServe documentation.
+
+1. Open the revisions page for the service and identify the last revision that was healthy. [DOC-DEPLOY-002#all]
+2. Select roll back on that revision. Traffic moves within roughly thirty seconds and no rebuild takes place. [DOC-DEPLOY-002#all]",,,,,
+VAL-0016,"Automated support reply based on CloudServe documentation.
+
+4. Adjust the autoscaling policy if load is predictable. Scaling on request count responds sooner than scaling on processor utilisation. [DOC-PERF-001#all]
+2. Choose a scaling metric that reflects the pressure you actually face. Request concurrency reacts faster than processor utilisation for request-bound services. [DOC-PERF-002#all]",,,,,
+VAL-0018,"Automated support reply based on CloudServe documentation.
+
+Cursors expire after one hour. Long-running iterations should handle expiry by restarting from a recorded checkpoint. [DOC-API-002#all]",,,,,
+VAL-0019,"Automated support reply based on CloudServe documentation.
+
+1. Check the effective permissions view for the user, which resolves direct roles and group memberships together. [DOC-ACCT-001#all]
+2. Confirm the invitation was accepted. Pending invitations appear in a separate section and expire after seven days. [DOC-ACCT-001#all]",,,,,
+VAL-0021,"Automated support reply based on CloudServe documentation.
+
+1. Open the revisions page for the service and identify the last revision that was healthy. [DOC-DEPLOY-002#all]
+2. Select roll back on that revision. Traffic moves within roughly thirty seconds and no rebuild takes place. [DOC-DEPLOY-002#all]
+3. If the release included a database migration, roll the migration back before the service, or the older code will encounter a schema it does not expect. [DOC-DEPLOY-002#all]
+4. Record the incident and the reason for the rollback before deploying a fix, while the detail is still fresh. [DOC-DEPLOY-002#all]",,,,,
+VAL-0022,"Automated support reply based on CloudServe documentation.
+
+4. Adjust the autoscaling policy if load is predictable. Scaling on request count responds sooner than scaling on processor utilisation. [DOC-PERF-001#all]
+2. Choose a scaling metric that reflects the pressure you actually face. Request concurrency reacts faster than processor utilisation for request-bound services. [DOC-PERF-002#all]",,,,,
+VAL-0023,"Automated support reply based on CloudServe documentation.
+
+1. Create a project, then a service within it. Resources belong to services and services belong to projects. [DOC-ONB-001#all]
+2. Connect a repository or push a container image. The build service detects common project layouts automatically. [DOC-ONB-001#all]
+3. Set any environment variables the application needs before the first deployment rather than after it. [DOC-ONB-001#all]
+4. Deploy, then watch the logs for the first sixty seconds. Most first-deployment problems are visible immediately in startup output. [DOC-ONB-001#all]",,,,,
+VAL-0024,"Automated support reply based on CloudServe documentation.
+
+Review the scopes attached to the key. Read-only keys cannot write, and project-scoped keys cannot reach organisation endpoints. [DOC-AUTH-004#all]",,,,,
+VAL-0025,"Automated support reply based on CloudServe documentation.
+
+1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout. [DOC-DEPLOY-001#all]
+2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches. [DOC-DEPLOY-001#all]
+3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure. [DOC-DEPLOY-001#all]
+4. Inspect the container logs from the failed revision rather than the running one; the rollback replaces the logs shown by default. [DOC-DEPLOY-001#all]",,,,,
+VAL-0027,"Automated support reply based on CloudServe documentation.
+
+1. Check the current period usage against the plan allowance on the billing page. [DOC-BILL-003#all]
+2. Decide deliberately between a hard spend cap, which stops the service, and overage, which continues at the listed rate. Production workloads generally need the second. [DOC-BILL-003#all]
+3. Configure alerts at fifty, eighty and ninety-five per cent of allowance rather than relying on the cap as a warning. [DOC-BILL-003#all]
+4. Where a cap has stopped a production service, an account owner can raise it immediately from the billing page and service resumes within a minute. [DOC-BILL-003#all]",,,,,
+VAL-0028,"Automated support reply based on CloudServe documentation.
+
+1. Pin your dependencies with exact versions and commit the lock file. Unpinned dependencies are the cause in the large majority of cases of this kind. [DOC-DEPLOY-003#all]
+2. Compare the runtime version declared in your build configuration against the version you use locally. [DOC-DEPLOY-003#all]
+3. Clear the build cache from the settings page and trigger a fresh build to rule out a corrupted artefact. [DOC-DEPLOY-003#all]
+4. If a specific dependency is failing to resolve, check whether its registry is reachable from the build network. [DOC-DEPLOY-003#all]",,,,,
+VAL-0031,"Automated support reply based on CloudServe documentation.
+
+1. Open the revisions page for the service and identify the last revision that was healthy. [DOC-DEPLOY-002#all]
+2. Select roll back on that revision. Traffic moves within roughly thirty seconds and no rebuild takes place. [DOC-DEPLOY-002#all]
+3. If the release included a database migration, roll the migration back before the service, or the older code will encounter a schema it does not expect. [DOC-DEPLOY-002#all]
+4. Record the incident and the reason for the rollback before deploying a fix, while the detail is still fresh. [DOC-DEPLOY-002#all]",,,,,
+VAL-0033,"Automated support reply based on CloudServe documentation.
+
+3. Compute the signature over the raw request body before any parsing. Re-serialising JSON changes the bytes and invalidates the signature. [DOC-API-003#all]",,,,,
+VAL-0034,"Automated support reply based on CloudServe documentation.
+
+1. Open the revisions page for the service and identify the last revision that was healthy. [DOC-DEPLOY-002#all]
+2. Select roll back on that revision. Traffic moves within roughly thirty seconds and no rebuild takes place. [DOC-DEPLOY-002#all]
+3. If the release included a database migration, roll the migration back before the service, or the older code will encounter a schema it does not expect. [DOC-DEPLOY-002#all]
+4. Record the incident and the reason for the rollback before deploying a fix, while the detail is still fresh. [DOC-DEPLOY-002#all]",,,,,
+VAL-0038,"Automated support reply based on CloudServe documentation.
+
+1. Compare median and 95th percentile latency on the metrics page. A large gap points to contention or queueing rather than a uniformly slower service. [DOC-PERF-001#all]
+2. Check memory utilisation across instances. Sustained utilisation above eighty per cent typically shows up as latency before it shows up as failure. [DOC-PERF-001#all]
+3. Review the dependency timing breakdown on the trace view to identify whether the time is being spent in your service or waiting on another. [DOC-PERF-001#all]
+4. Adjust the autoscaling policy if load is predictable. Scaling on request count responds sooner than scaling on processor utilisation. [DOC-PERF-001#all]",,,,,
+VAL-0039,"Automated support reply based on CloudServe documentation.
+
+1. Revoke the exposed credential first. Removing it from the repository does not help, because it remains in the history. [DOC-SEC-002#all]
+2. Issue a replacement with the narrowest scope that still works, rather than recreating the original permissions by default. [DOC-SEC-002#all]
+3. Search the audit log for use of the exposed credential from unfamiliar addresses during the exposure window. [DOC-SEC-002#all]
+4. Add secret scanning to your pipeline so that the next occurrence is caught before it reaches a remote branch. [DOC-SEC-002#all]",,,,,
+VAL-0040,"Automated support reply based on CloudServe documentation.
+
+1. Open the usage breakdown for the period, which itemises charges by service and by environment. [DOC-BILL-001#all]
+2. Look for resources in staging or development environments, which are billed at the same rate as production. [DOC-BILL-001#all]
+3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date. [DOC-BILL-001#all]
+4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it. [DOC-BILL-001#all]",,,,,
+VAL-0041,"Automated support reply based on CloudServe documentation.
+
+1. Open the usage breakdown for the period, which itemises charges by service and by environment. [DOC-BILL-001#all]
+2. Look for resources in staging or development environments, which are billed at the same rate as production. [DOC-BILL-001#all]
+3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date. [DOC-BILL-001#all]
+4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it. [DOC-BILL-001#all]",,,,,
+VAL-0042,"Automated support reply based on CloudServe documentation.
+
+1. Use a separate project per environment where isolation of configuration and billing matters. Folders within a project share configuration by design. [DOC-ACCT-002#all]
+2. Set shared values at organisation scope and override at project scope, rather than repeating values in every project. [DOC-ACCT-002#all]
+3. Plan project structure around who should be able to see what, since permissions are granted at project scope most naturally. [DOC-ACCT-002#all]
+4. Contact support for a project migration between organisations, which requires a short maintenance window. [DOC-ACCT-002#all]",,,,,
+VAL-0044,"Automated support reply based on CloudServe documentation.
+
+1. Open the usage breakdown for the period, which itemises charges by service and by environment. [DOC-BILL-001#all]
+2. Look for resources in staging or development environments, which are billed at the same rate as production. [DOC-BILL-001#all]
+3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date. [DOC-BILL-001#all]
+4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it. [DOC-BILL-001#all]",,,,,
+VAL-0045,"Automated support reply based on CloudServe documentation.
+
+1. Check the exports page for job status. Jobs covering more than a million records commonly take several minutes. [DOC-DATA-001#all]",,,,,
+VAL-0047,"Automated support reply based on CloudServe documentation.
+
+Confirm whether the endpoint has a specific limit. Search and export endpoints are more expensive and are limited more tightly than reads. [DOC-API-001#all]",,,,,
+VAL-0049,"Automated support reply based on CloudServe documentation.
+
+2. Review the scopes attached to the key. Read-only keys cannot write, and project-scoped keys cannot reach organisation endpoints. [DOC-AUTH-004#all]",,,,,
+VAL-0050,"Automated support reply based on CloudServe documentation.
+
+1. Create a project, then a service within it. Resources belong to services and services belong to projects. [DOC-ONB-001#all]
+2. Connect a repository or push a container image. The build service detects common project layouts automatically. [DOC-ONB-001#all]
+3. Set any environment variables the application needs before the first deployment rather than after it. [DOC-ONB-001#all]
+4. Deploy, then watch the logs for the first sixty seconds. Most first-deployment problems are visible immediately in startup output. [DOC-ONB-001#all]",,,,,
+VAL-0051,"Automated support reply based on CloudServe documentation.
+
+1. Check the forwarding status page, which shows the last successful delivery and any error returned by the destination. [DOC-INT-002#all]
+2. Expect a delay of up to two minutes on metrics, since they are aggregated before being sent. [DOC-INT-002#all]
+3. Apply a level filter at source so that debug output is not forwarded, which is usually the reason volume is higher than expected. [DOC-INT-002#all]
+4. Verify the destination credential separately if delivery has stopped entirely, as expired credentials are the most common cause. [DOC-INT-002#all]",,,,,
+VAL-0052,"Automated support reply based on CloudServe documentation.
+
+1. Confirm whether the account is locked by checking the security page of the console. A locked account displays a red banner and unlocks automatically after thirty minutes. [DOC-AUTH-001#all]
+2. Clear cookies for the CloudServe domain, or open a private browsing window, then attempt the login again. [DOC-AUTH-001#all]",,,,,
+VAL-0053,"Automated support reply based on CloudServe documentation.
+
+1. Open the usage breakdown for the period, which itemises charges by service and by environment. [DOC-BILL-001#all]
+2. Look for resources in staging or development environments, which are billed at the same rate as production. [DOC-BILL-001#all]
+3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date. [DOC-BILL-001#all]
+4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it. [DOC-BILL-001#all]",,,,,
+VAL-0055,"Automated support reply based on CloudServe documentation.
+
+1. Create a service account for the pipeline rather than using a personal key, so that access survives staff changes. [DOC-INT-001#all]
+2. Grant the service account only the projects and permissions the pipeline needs, and review that grant when the pipeline changes. [DOC-INT-001#all]
+3. Store the credential as an encrypted secret in your pipeline provider, never in the repository. [DOC-INT-001#all]
+4. Test the pipeline credential separately from the deployment logic, so that authentication failures are distinguishable from deployment failures. [DOC-INT-001#all]",,,,,
+VAL-0056,"Automated support reply based on CloudServe documentation.
+
+1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout. [DOC-DEPLOY-001#all]
+2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches. [DOC-DEPLOY-001#all]
+3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure. [DOC-DEPLOY-001#all]
+4. Inspect the container logs from the failed revision rather than the running one; the rollback replaces the logs shown by default. [DOC-DEPLOY-001#all]",,,,,
+VAL-0057,"Automated support reply based on CloudServe documentation.
+
+1. Confirm the container is listening on the port declared in the service definition. A mismatch here produces a health check failure that looks like a timeout. [DOC-DEPLOY-001#all]
+2. Increase the initial delay if the application needs time to warm up before it can answer. Thirty seconds is a reasonable starting point for services that load models or caches. [DOC-DEPLOY-001#all]
+3. Compare the environment variables present in the deployment against those the application requires. Missing configuration frequently causes a silent startup failure. [DOC-DEPLOY-001#all]
+4. Inspect the container logs from the failed revision rather than the running one; the rollback replaces the logs shown by default. [DOC-DEPLOY-001#all]",,,,,
+VAL-0058,"Automated support reply based on CloudServe documentation.
+
+1. Check the API keys page for the key's status and expiry. Revoked and expired keys are listed with the date and the user who acted. [DOC-AUTH-004#all]
+2. Review the scopes attached to the key. Read-only keys cannot write, and project-scoped keys cannot reach organisation endpoints. [DOC-AUTH-004#all]
+3. To rotate without downtime, create the replacement key first, deploy it, confirm traffic has moved, then revoke the old key. [DOC-AUTH-004#all]",,,,,
+VAL-0059,"Automated support reply based on CloudServe documentation.
+
+2. Store anything sensitive as a secret rather than a variable. Secrets are masked in logs and are not readable through the API after creation. [DOC-DEPLOY-004#all]",,,,,
+VAL-0060,"Automated support reply based on CloudServe documentation.
+
+3. Compute the signature over the raw request body before any parsing. Re-serialising JSON changes the bytes and invalidates the signature. [DOC-API-003#all]",,,,,
+VAL-0061,"Automated support reply based on CloudServe documentation.
+
+3. Compute the signature over the raw request body before any parsing. Re-serialising JSON changes the bytes and invalidates the signature. [DOC-API-003#all]",,,,,
+VAL-0062,"Automated support reply based on CloudServe documentation.
+
+Forwarding pauses after one hour of consecutive failures and must be resumed manually once the destination is healthy. [DOC-INT-002#all]",,,,,
+VAL-0063,"Automated support reply based on CloudServe documentation.
+
+1. Check the effective permissions view for the user, which resolves direct roles and group memberships together. [DOC-ACCT-001#all]
+2. Confirm the invitation was accepted. Pending invitations appear in a separate section and expire after seven days. [DOC-ACCT-001#all]",,,,,
+VAL-0064,"Automated support reply based on CloudServe documentation.
+
+4. For very large extracts, use the export endpoint, which runs asynchronously and returns a download link. [DOC-API-002#all]",,,,,
+VAL-0065,"Automated support reply based on CloudServe documentation.
+
+1. Open the usage breakdown for the period, which itemises charges by service and by environment. [DOC-BILL-001#all]
+2. Look for resources in staging or development environments, which are billed at the same rate as production. [DOC-BILL-001#all]
+3. Check the billing period dates at the top of the invoice. The period runs from the anniversary of the subscription date. [DOC-BILL-001#all]
+4. Set a usage alert on the billing page so that unexpected accrual is noticed during the period rather than at the end of it. [DOC-BILL-001#all]",,,,,
+VAL-0069,"Automated support reply based on CloudServe documentation.
+
+1. Use a separate project per environment where isolation of configuration and billing matters. Folders within a project share configuration by design. [DOC-ACCT-002#all]
+2. Set shared values at organisation scope and override at project scope, rather than repeating values in every project. [DOC-ACCT-002#all]
+3. Plan project structure around who should be able to see what, since permissions are granted at project scope most naturally. [DOC-ACCT-002#all]
+4. Contact support for a project migration between organisations, which requires a short maintenance window. [DOC-ACCT-002#all]",,,,,
+VAL-0070,"Automated support reply based on CloudServe documentation.
+
+1. Compare the assertion consumer service URL in your identity provider against the value shown on the SSO settings page. They must match exactly, including the trailing path. [DOC-AUTH-003#all]
+2. Inspect a failing assertion and confirm the NameID is the user's email address in lower case. [DOC-AUTH-003#all]
+3. Enable just-in-time provisioning if new users should be created on first login, and set a default role for provisioned users. [DOC-AUTH-003#all]
+4. Keep at least one administrator account with password access while testing, so a misconfiguration does not lock the whole organisation out. [DOC-AUTH-003#all]",,,,,
+VAL-0071,"Automated support reply based on CloudServe documentation.
+
+2. Decide deliberately between a hard spend cap, which stops the service, and overage, which continues at the listed rate. Production workloads generally need the second. [DOC-BILL-003#all]",,,,,

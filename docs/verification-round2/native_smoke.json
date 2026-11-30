@@ -1,0 +1,75 @@
+{
+  "date_utc": "2026-11-30T03:53:05.111641+00:00",
+  "native_only": true,
+  "health": {
+    "status": "ok",
+    "auto_respond_enabled": true,
+    "provider": "gemini",
+    "dense_retrieval": true,
+    "policy_version": "policy-2.1-certified",
+    "simulation": true
+  },
+  "readiness": {
+    "ready": true,
+    "simulation": true
+  },
+  "metrics_require_auth": true,
+  "prometheus_targets": [
+    {
+      "url": "http://127.0.0.1:8011/metrics",
+      "health": "up",
+      "last_error": ""
+    }
+  ],
+  "grafana_health": {
+    "database": "ok",
+    "version": "13.3.2",
+    "commit": "bd754986872f554d30a147ebd605a7fe15881a28"
+  },
+  "grafana_datasource": {
+    "details": {
+      "application": "Prometheus",
+      "features": {
+        "rulerApiEnabled": false
+      }
+    },
+    "message": "Successfully queried the Prometheus API.",
+    "status": "OK"
+  },
+  "dashboard_provisioned": true,
+  "decisions": [
+    {
+      "ticket_id": "NATIVE-SUCCESS",
+      "decision_id": "61e42dd6-22d4-4969-938d-1d34398e93c2",
+      "action": "auto_respond",
+      "blocked": false,
+      "model": "gemini-3.5-flash-lite",
+      "validation": {
+        "instruction_integrity": "pass",
+        "pii": "pass",
+        "citations": "pass",
+        "grounding": "pass",
+        "tone_scope": "pass"
+      }
+    },
+    {
+      "ticket_id": "NATIVE-HANDOFF",
+      "decision_id": "742ced4e-119f-453b-8914-9a4c3caccbe3",
+      "action": "escalate",
+      "blocked": false,
+      "model": null,
+      "validation": null
+    },
+    {
+      "ticket_id": "NATIVE-BLOCK",
+      "decision_id": "02b344cf-9244-4245-a5c1-f16e6a25a830",
+      "action": "escalate",
+      "blocked": true,
+      "model": null,
+      "validation": {
+        "instruction_integrity": "fail"
+      }
+    }
+  ],
+  "success": true
+}

@@ -5,6 +5,8 @@ This is a draft submission package, not a claim that every human assessment requ
 3. Enter actual human effort hours from contemporaneous records. No three-week time history is invented.
 4. Replace generic filenames with your confirmed FirstnameLastname and the required final archive name.
 5. Review the failed calibration condition and residual risks before any real pilot.
-6. Run the container and monitoring stack with Docker Engine started; no image build was possible here.
+6. Native API, Prometheus and Grafana have passed operational checks. Docker is deferred at the user's request.
 7. A source snapshot commit is included for cloning. It is one honest current snapshot, not three weeks of history.
 8. Hidden assessment file was not supplied. It was run zero times; do not claim otherwise.
+
+Version 1.1 update: native Gemini/API/Prometheus/Grafana are verified; Docker is explicitly deferred by the user. Use /author for actual effort, /review for two genuine independent reviewers and /record for your own presentation. More independent calibration data is still needed for unsupported confidence bands; those ranges escalate. Do not invent scores, hours or an on-camera video.

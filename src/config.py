@@ -47,6 +47,7 @@ def _path(name: str, default: str) -> Path:
 
 
 PROVIDERS = {
+    "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai", "GEMINI_API_KEY", "GEMINI_MODEL", "gemini-3.5-flash-lite"),
     "groq": ("https://api.groq.com/openai/v1", "GROQ_API_KEY", "GROQ_MODEL", "llama-3.1-8b-instant"),
     "openrouter": (
         "https://openrouter.ai/api/v1",
@@ -102,7 +103,9 @@ class Settings:
         """Return (provider, base_url, api_key, model). provider may be 'extractive'."""
         name = self.llm_provider
         if name == "auto":
-            if _env("GROQ_API_KEY"):
+            if _env("GEMINI_API_KEY"):
+                name = "gemini"
+            elif _env("GROQ_API_KEY"):
                 name = "groq"
             elif _env("OPENROUTER_API_KEY"):
                 name = "openrouter"

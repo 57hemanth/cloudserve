@@ -3,6 +3,7 @@ import re
 from typing import Any
 
 PATTERNS = {
+    "google_api_key": re.compile(r"\bAIza[A-Za-z0-9_-]{35}(?![A-Za-z0-9_-])"),
     "email": re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I),
     "secret": re.compile(r"\b(?:sk-[A-Za-z0-9_-]{8,}|gsk_[A-Za-z0-9]{8,}|(?:api[_ -]?key|password|access[_ -]?token|secret)\s*[:=]\s*[\"']?[A-Za-z0-9_./+\-=]{6,})", re.I),
     "card": re.compile(r"\b(?:\d[ -]?){13,19}\b"),

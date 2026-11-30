@@ -3,6 +3,8 @@ from collections import Counter
 import numpy as np
 from sklearn.metrics import classification_report, confusion_matrix
 from src.guardrails import validate
+from src.reviews import ReviewStore
+from src.calibration import certify_bands, confidence_certified
 from src.ingest import normalise
 from src.privacy import findings
 from scripts.build_policy import calibration_rows
@@ -26,7 +28,7 @@ def distribution(values):
             'p95': round(float(np.percentile(values, 95)), 3)} if values else {'n': 0, 'mean': None, 'median': None, 'p95': None}
 
 
-def metrics(records, outcomes, store, run_id):
+def metrics(records, outcomes, store, run_id, policy=None):
     n = len(outcomes)
     labeled = [(r, o) for r, o in zip(records, outcomes) if isinstance(r, dict) and isinstance(r.get('labels'), dict)]
     classified = [(r, o) for r, o in labeled if o.classification and isinstance(r['labels'].get('intent'), str)]
@@ -76,6 +78,9 @@ def metrics(records, outcomes, store, run_id):
     substantive = distribution([o.latency_ms / 1000 for o in auto])
     ece = sum(b['n']*abs(b['gap']) for b in bands)/len(classified) if classified else None
     max_gap = max((abs(b['gap']) for b in bands), default=None)
+    certificate=(policy or {}).get('calibration_certificate')
+    uncertified=[o.decision_id for o in auto if not o.classification or not certificate or
+                 not confidence_certified(o.classification.intent_confidence,certificate)]
     return {
         'volume': {'processed': n, 'auto_responded': len(auto), 'escalated': escalated, 'blocked': sum(o.blocked for o in outcomes),
                    'processing_errors': sum(bool(o.error) for o in outcomes)},
@@ -96,7 +101,12 @@ def metrics(records, outcomes, store, run_id):
                        'pii_outbound_occurrences': pii, 'guardrail_activations': dict(blocks),
                        'unsafe_auto_ticket_ids': unsafe, 'gold_escalation_auto_ticket_ids': wrong_route,
                        'calibration_bands': bands, 'calibration_ece': ece, 'calibration_max_gap': max_gap,
-                       'fairness': group_report, 'human_review': 'pending: two independent reviewers, at least 50 replies'},
+                       'fairness': group_report, 'human_review': ReviewStore(store.path).summary(run_id),
+                       'calibration_evidence': certify_bands(bands),
+                       'automatic_confidence_certification': {
+                           'certificate_present': certificate is not None,
+                           'uncertified_decision_ids': uncertified,
+                           'all_released_replies_certified': certificate is not None and not uncertified}},
         'limits': ['Synthetic supplied dataset; exact text overlap with development must be considered.',
                    'Grounding check is exact-span support, not a human judgment of completeness or suitability.',
                    'Routing labels conflict for identical texts; zero observed errors is not a statistical guarantee.']}

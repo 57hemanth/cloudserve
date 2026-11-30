@@ -1,0 +1,32 @@
+{
+  "application_version": "1.1.0",
+  "test_count": 69,
+  "fresh_dependency_environment_tests_passed": true,
+  "native_services_verified": [
+    "FastAPI",
+    "Prometheus",
+    "Grafana"
+  ],
+  "provider": "Gemini API",
+  "model": "gemini-3.5-flash-lite",
+  "validation_run_number": 2,
+  "validation_run_id": "8137d88c-e6c7-4ed1-aafa-1204520cb57a",
+  "volume": {
+    "processed": 80,
+    "auto_responded": 56,
+    "escalated": 24,
+    "blocked": 1,
+    "processing_errors": 0
+  },
+  "latency_p95_ms": 2832.542,
+  "human_review_complete": false,
+  "actual_human_hours_recorded": 0,
+  "remaining": [
+    "Two independent people review at least 50 replies",
+    "Author records genuine presentation",
+    "Author enters actual hours",
+    "Additional independent calibration data for unsupported bands"
+  ],
+  "docker": "deferred at user request; not running",
+  "ollama_model_invocations": 0
+}

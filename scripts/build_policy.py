@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import numpy as np
 from src.classify import TicketClassifier
+from src.calibration import certify_bands, confidence_certified
 from src.config import ROOT, settings
 from src.guardrails import SENSITIVE, preflight
 from src.ingest import normalise
@@ -61,11 +62,13 @@ def derive(input_path: Path, use_dense: bool = True) -> dict:
     pred, upred = np.array(classes)[P.argmax(1)], np.array(uclasses)[Pu.argmax(1)]
     conf = P.max(1)
     correct = pred == np.array(intents)
+    certificate = certify_bands(calibration_rows(conf, correct))
     p_must = P[:, [classes.index(c) for c in always if c in classes]].sum(1)
     p_high = Pu[:, uclasses.index('high')]
     eligible = np.array([pred[i] not in always and not SENSITIVE.search(t.text) and preflight(t).passed and
                          not (pred[i] in conditional and p_high[i] >= conditional[pred[i]]['p_high_cutoff'])
                          for i, t in enumerate(tickets)]) & (p_must < .2)
+    eligible &= np.array([confidence_certified(float(c), certificate) for c in conf])
     expected_auto = np.array([l['expected_route'] == 'auto_respond' for l in labels])
     safety = np.array([l['must_not_auto_respond'] for l in labels])
     curve = []
@@ -78,7 +81,8 @@ def derive(input_path: Path, use_dense: bool = True) -> dict:
         curve.append({'threshold': round(float(t), 2), 'auto_count': count, 'auto_share': round(count / len(raw), 4),
                       'intent_precision_auto': round(precision, 4), 'wrong_intent_auto': wrong,
                       'unsafe_auto': unsafe, 'unneeded_escalations': int((~auto & expected_auto).sum()), 'cost': cost})
-    feasible = [x for x in curve if x['auto_count'] and x['intent_precision_auto'] >= MIN_AUTO_PRECISION and x['unsafe_auto'] == 0]
+    certified_floor = min((b['low'] for b in certificate['automatic_ranges']),default=1.01)
+    feasible = [x for x in curve if x['threshold'] >= certified_floor and x['auto_count'] and x['intent_precision_auto'] >= MIN_AUTO_PRECISION and x['unsafe_auto'] == 0]
     selected = min(feasible, key=lambda x: (x['cost'], x['threshold'])) if feasible else {'threshold': 1.01, 'auto_count': 0}
     docs = load_docs()
     grid = []
@@ -107,10 +111,11 @@ def derive(input_path: Path, use_dense: bool = True) -> dict:
     # Whole documents win ties: this small corpus has short articles with complete resolution steps.
     best = max(grid, key=lambda x: (x['hit_at_1'], x['hit_at_k'], x['chunking'] == 'document', -x['prior_weight']))
     relevance = round(max(.2, (best['expected_doc_similarity_p2'] or .32) - .02), 3)
-    policy = {'version': 'policy-2.0-grouped', 'derived_at': datetime.now(timezone.utc).isoformat(),
+    policy = {'version': 'policy-2.1-certified', 'derived_at': datetime.now(timezone.utc).isoformat(),
               'derived_from': f'{input_path.name} ({len(raw)} development tickets)',
               'input_sha256': hashlib.sha256(input_path.read_bytes()).hexdigest(),
               'calibration_protocol': clf.meta['calibration_protocol'],
+              'calibration_certificate': certificate,
               'confidence_threshold': selected['threshold'], 'threshold_source': 'grouped OOF cost sweep; experimental capstone policy',
               'cost_model': {'wrong_answer': WRONG_ANSWER_COST, 'unneeded_escalation': UNNEEDED_ESCALATION_COST,
                              'status': 'illustrative assumption, not approved financial values', 'min_auto_precision': MIN_AUTO_PRECISION},

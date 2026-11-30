@@ -4,6 +4,10 @@ CloudServe's support backlog is largely a knowledge-access and handoff problem. 
 
 This is a local capstone simulator: it sends no customer messages and changes no accounts. The default generator copies resolution steps from retrieved evidence; optional provider drafting uses the same strict source-span validation.
 
+## Native completion workspace
+
+The current native setup uses Gemini, Prometheus and Grafana without Docker or Ollama. See [the native runbook](docs/NATIVE_RUNBOOK.md) for startup, credentials, verified results and the human completion steps. All 69 tests pass in both the existing and fresh dependency environments. Version 1.1 adds blind two-person review, a real effort log, a local presentation recorder and development-certified confidence ranges. [Completion evidence](docs/verification-round2/completion_summary.json) preserves the exact remaining limits.
+
 ## Quick start
 
 Run these commands from the `cloudserve-support` directory. Use Python 3.11 and [uv](https://docs.astral.sh/uv/), or the pip alternative below.
@@ -11,7 +15,7 @@ Run these commands from the `cloudserve-support` directory. Use Python 3.11 and 
 ```bash
 uv venv --python 3.11
 uv pip sync requirements.lock
-cp .env.example .env
+cp -n .env.example .env
 .venv/bin/python -m src.bootstrap
 .venv/bin/python -m pytest
 .venv/bin/python -m src.api
@@ -93,7 +97,7 @@ The switch is checked at routing and again after generation before release. Remo
 
 ## Optional model provider
 
-Keep `LLM_PROVIDER=extractive` for deterministic zero-API-cost operation. To use a configured provider, set `LLM_PROVIDER=groq` and `GROQ_API_KEY`, or `openrouter` and `OPENROUTER_API_KEY`. For another compatible service set `LLM_PROVIDER=openai_compatible`, `LLM_BASE_URL`, `LLM_MODEL` and optional `LLM_API_KEY`. Choose a model currently available in your account; the example identifiers are configuration examples, not availability guarantees.
+Keep `LLM_PROVIDER=extractive` for deterministic zero-API-cost operation. To use Gemini, set `LLM_PROVIDER=gemini`, `GEMINI_API_KEY`, and `GEMINI_MODEL=gemini-3.5-flash-lite` in your ignored `.env`. The real Gemini integration was verified on development cases and an 80-ticket unattended validation run. Other configured providers use `LLM_PROVIDER=groq` and `GROQ_API_KEY`, or `openrouter` and `OPENROUTER_API_KEY`. For another compatible service set `LLM_PROVIDER=openai_compatible`, `LLM_BASE_URL`, `LLM_MODEL` and optional `LLM_API_KEY`. Choose a model currently available in your account; the example identifiers are configuration examples, not availability guarantees.
 
 Provider access uses `httpx`, bounded retries for 429/5xx/timeouts, a rate limiter, a circuit breaker, and SQLite caching keyed by endpoint/model/prompt/input. Ticket text is redacted before leaving the process. A malformed answer gets one schema repair; then it escalates. Provider timeout/outage defaults to escalation; `ON_PROVIDER_FAILURE=extractive` explicitly opts into source-span fallback. Outbound private data always blocks the whole reply.
 

@@ -20,6 +20,12 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def source_snapshot():
+    return {str(p.relative_to(ROOT)):sha(p) for folder in ['src','prompts','config','evaluation','scripts']
+            for p in (ROOT/folder).rglob('*') if p.is_file() and p.suffix in {'.py','.md','.json'}
+            and not p.is_relative_to(ROOT/'evaluation/results')}
+
+
 def gates(m):
     tech, gov = m['technical'], m['governance']
     macro = tech['intent'].get('macro avg', {}).get('precision')
@@ -31,8 +37,10 @@ def gates(m):
             'intent_macro_precision_at_least_85pct': macro is not None and macro >= .85,
             'latency_p95_under_3s': tech['latency_ms']['p95'] is not None and tech['latency_ms']['p95'] < 3000,
             'calibration_every_band_within_5pts': gov['calibration_max_gap'] is not None and gov['calibration_max_gap'] <= .05,
+            'automatic_confidences_development_certified': gov.get('automatic_confidence_certification',{}).get('all_released_replies_certified',False),
             'group_classification_gaps_under_5pts': bool(gaps) and max(gaps) < .05,
-            'independent_human_review_complete': False}
+            'independent_human_review_complete': bool(gov.get('human_review',{}).get('complete')),
+            'human_review_quality_passed': bool(gov.get('human_review',{}).get('quality_passed'))}
 
 
 def run(input_path, output_path, config=settings, split='development'):
@@ -41,6 +49,10 @@ def run(input_path, output_path, config=settings, split='development'):
     outdir = Path(output_path) / run_id
     outdir.mkdir(parents=True, exist_ok=False)
     pipeline = Pipeline(config)
+    source=source_snapshot()
+    model_hash=sha(config.model_dir/'classifier.pkl')
+    policy_hash=sha(config.policy_path)
+    input_hash=sha(Path(input_path))
     outcomes = []
     with (outdir / 'outcomes.jsonl').open('w') as fh:
         for i, record in enumerate(records):
@@ -48,7 +60,7 @@ def run(input_path, output_path, config=settings, split='development'):
             outcomes.append(outcome)
             fh.write(json.dumps(redact_tree(outcome.model_dump(mode='json'), normalise(record, i).customer_name)) + '\n')
             fh.flush()
-    m = metrics(records, outcomes, pipeline.store, run_id)
+    m = metrics(records, outcomes, pipeline.store, run_id, pipeline.policy)
     m['run_id'], m['split'], m['release_gates'] = run_id, split, gates(m)
     m['production_ready'] = all(m['release_gates'].values())
     (outdir / 'metrics.json').write_text(json.dumps(m, indent=2) + '\n')
@@ -63,12 +75,12 @@ def run(input_path, output_path, config=settings, split='development'):
         revision = subprocess.check_output(['git','rev-parse','HEAD'], cwd=ROOT, stderr=subprocess.DEVNULL, text=True).strip()
     except subprocess.CalledProcessError:
         revision = 'uncommitted-local-build'
-    source = {str(p.relative_to(ROOT)): sha(p) for folder in ['src', 'prompts', 'config', 'evaluation']
-              for p in (ROOT/folder).rglob('*') if p.is_file() and p.suffix in {'.py','.md','.json'}}
+    unchanged=(source==source_snapshot() and model_hash==sha(config.model_dir/'classifier.pkl') and
+               policy_hash==sha(config.policy_path) and input_hash==sha(Path(input_path)))
     manifest = {'run_id': run_id, 'split': split, 'date_utc': datetime.now(timezone.utc).isoformat(),
-                'input_path': str(Path(input_path).resolve()), 'input_sha256': sha(Path(input_path)),
+                'input_path': str(Path(input_path).resolve()), 'input_sha256': input_hash,
                 'input_count': len(records), 'git_revision': revision, 'source_sha256': source,
-                'model_sha256': sha(config.model_dir/'classifier.pkl'), 'policy_sha256': sha(config.policy_path),
+                'model_sha256': model_hash, 'policy_sha256': policy_hash, 'artifacts_unchanged_during_run':unchanged,
                 'provider': config.resolve_provider()[0], 'dense': pipeline.retriever.collection is not None,
                 'decision_db': str(config.decision_db), 'note': 'Hidden assessment data have not been provided.'}
     (outdir/'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
@@ -77,6 +89,8 @@ def run(input_path, output_path, config=settings, split='development'):
     (Path(output_path)/'latest.json').write_text(json.dumps({'run_id':run_id,'directory':str(outdir.resolve())}, indent=2) + '\n')
     if len(outcomes) != len(records) or not m['governance']['log_coverage_exact']:
         raise RuntimeError('The unattended run failed reconciliation')
+    if not unchanged:
+        raise RuntimeError('Source, model, policy or input changed during the run; the run is not frozen evidence')
     return outdir, m
 
 
