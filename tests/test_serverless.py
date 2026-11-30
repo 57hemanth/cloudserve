@@ -85,3 +85,14 @@ def test_postgres_reviews_and_effort_are_durable_and_transactional(postgres_url,
     effort.add(entry)
     with pytest.raises(ValueError):effort.add(entry)
     assert EffortStore(store.path,postgres_url).report()['total_actual_hours']==20
+
+
+def test_postgres_demo_budget_is_atomic_across_concurrent_workers(postgres_url,tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    from src.demo import DemoBudget,DemoLimit
+    budget=DemoBudget(tmp_path/'never-created.db',postgres_url,daily_limit=2,minute_limit=2)
+    def request(_):
+        try:budget.reserve(now=1000);return True
+        except DemoLimit:return False
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        assert sum(pool.map(request,range(10)))==2

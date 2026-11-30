@@ -10,7 +10,7 @@ The current native setup uses Gemini, Prometheus and Grafana without Docker or O
 
 ## Vercel branch
 
-[Open the hosted app](https://cloudserve-delta.vercel.app). This branch includes the authenticated Vercel deployment with shared Postgres and a read-only dense index. See [the Vercel runbook](docs/VERCEL_RUNBOOK.md) for deployment, access and operational limits. Native setup remains available below.
+[Open the hosted app](https://cloudserve-delta.vercel.app). Public demo ticket submissions require no token when demo mode is enabled; shared limits apply, and administrative/reviewer records remain protected. This branch includes the authenticated Vercel deployment with shared Postgres and a read-only dense index. See [the Vercel runbook](docs/VERCEL_RUNBOOK.md) for deployment, access and operational limits. Native setup remains available below.
 
 ## Quick start
 

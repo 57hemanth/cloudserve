@@ -1,11 +1,12 @@
 """FR-09: local support API, authenticated operational controls and Prometheus endpoint."""
 import secrets
+import uuid
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse, Response
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from .config import ROOT, settings
 from .pipeline import Pipeline
@@ -13,6 +14,7 @@ from .privacy import redact_tree
 from .schemas import Outcome
 from .reviews import Review, ReviewStore
 from .authoring import EffortEntry, EffortStore
+from .demo import DemoBudget,DemoLimit
 import csv
 import io
 import sqlite3
@@ -23,12 +25,21 @@ class Switch(BaseModel):
     enabled: bool  # enabled=true means automatic replies are enabled.
 
 
+class DemoTicket(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    channel: str=Field(default='email',max_length=30)
+    subject: str=Field(default='',max_length=200)
+    body: str=Field(min_length=1,max_length=6000)
+
+
 def create_app(config=settings, pipeline=None):
     @asynccontextmanager
     async def lifespan(app):
         app.state.pipeline = pipeline if pipeline is not None else Pipeline(config)
         app.state.reviews = ReviewStore(config.decision_db,config.database_url)
         app.state.effort = EffortStore(config.decision_db,config.database_url)
+        if config.demo_enabled:
+            app.state.demo_budget=DemoBudget(config.decision_db,config.database_url,config.demo_daily_limit,config.demo_minute_limit)
         yield
 
     app = FastAPI(title='CloudServe Support', version='1.1.0', lifespan=lifespan,
@@ -51,6 +62,23 @@ def create_app(config=settings, pipeline=None):
     @app.get('/', response_class=HTMLResponse)
     def home():
         return (ROOT/'static/index.html').read_text()
+
+    @app.get('/demo/config')
+    def demo_config(request: Request):
+        if not config.demo_enabled:return {'enabled':False}
+        budget=request.app.state.demo_budget
+        return {'enabled':True,'daily_limit':budget.daily_limit,'minute_limit':budget.minute_limit}
+
+    @app.post('/demo/tickets',response_model=Outcome)
+    def demo_ticket(record: DemoTicket,request: Request):
+        if not config.demo_enabled:raise HTTPException(404,'Public demo is disabled')
+        try:request.app.state.demo_budget.reserve()
+        except DemoLimit as exc:
+            raise HTTPException(429,str(exc),headers={'Retry-After':str(exc.retry_after)}) from None
+        except Exception:
+            raise HTTPException(503,'Demo capacity could not be verified. Please try again later.') from None
+        payload=record.model_dump()|{'ticket_id':'DEMO-'+str(uuid.uuid4())}
+        return ticket(payload,request)
 
     @app.get('/review', response_class=HTMLResponse)
     def review_page():
