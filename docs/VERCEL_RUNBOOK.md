@@ -36,3 +36,11 @@ The Vercel build runs the asset command automatically. `uv.lock` pins the runtim
 Check `/health`, `/ready`, missing-token rejection on `/tickets` and `/metrics`, actual routine/sensitive/injection requests, shared audit IDs and reviewer visibility. Credentials stay in private local configuration. Use `vercel rollback <previous-successful-deployment-url>` to restore an earlier successful application deployment; database records remain durable and additive. The earlier authenticated-only deployment is available for rollback; leave public intake disabled to restore private ticket operation.
 
 Remaining capstone acceptance limits are unchanged: independent human review, actual effort/video and additional sparse-band calibration evidence. Cold-start latency and external availability are separate from the earlier local evaluation measurements.
+
+## Private request pages
+
+New public submissions return a `request_url` and redirect to `/requests/{public_id}#key=...`. The dedicated page displays the saved response, original redacted message, sources, category, priority and recorded timestamps. Refreshing or reopening reads the stored result without another provider call. `Copy private link` copies the complete link; anyone with that link can view that request.
+
+The random access key is stored only as a SHA-256 digest in Postgres. Its URL fragment is not sent in page requests; the browser sends the key in `X-Ticket-Key` to `/api/requests/{public_id}`. Missing, incorrect and other-ticket keys return the same 404 response. The server does not accept a query-string key. Detail HTML and JSON use no-store, no-referrer and noindex headers. No public ticket-list endpoint is provided.
+
+A request-page write failure returns 503 instead of an unsaved response link. Existing decision audit records remain unchanged; private pages are created for new public submissions. The original operator API keeps its existing response contract.

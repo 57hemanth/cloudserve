@@ -12,6 +12,8 @@ The current native setup uses Gemini, Prometheus and Grafana without Docker or O
 
 [Open the hosted app](https://cloudserve-delta.vercel.app). Public ticket submissions require no token when public intake is enabled; shared limits apply, and administrative/reviewer records remain protected. This branch includes the authenticated Vercel deployment with shared Postgres and a read-only dense index. See [the Vercel runbook](docs/VERCEL_RUNBOOK.md) for deployment, access and operational limits. Native setup remains available below.
 
+New support submissions open a dedicated request page. Save its complete private link to revisit the response and sources; refreshing does not run Gemini again.
+
 ## Quick start
 
 Run these commands from the `cloudserve-support` directory. Use Python 3.11 and [uv](https://docs.astral.sh/uv/), or the pip alternative below.
