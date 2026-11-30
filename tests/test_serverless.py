@@ -96,3 +96,19 @@ def test_postgres_intake_budget_is_atomic_across_concurrent_workers(postgres_url
         except IntakeLimit:return False
     with ThreadPoolExecutor(max_workers=6) as pool:
         assert sum(pool.map(request,range(10)))==2
+
+
+def test_postgres_private_request_link_survives_new_connections(postgres_url,tmp_path):
+    from src.request_pages import RequestPages
+    from urllib.parse import urlsplit,parse_qs
+    store=DecisionStore(tmp_path/'unused.db',postgres_url)
+    record={'ticket_id':'request-link-test','channel':'email','body':'A test question'}
+    outcome=Outcome(run_id='link-test-run',decision_id='link-test-decision',ticket_id=record['ticket_id'],
+                    channel='email',action='escalate',reason='Test case',processed_at='2026-11-30T00:00:00Z')
+    store.write(normalise(record),outcome,'test','test')
+    pages=RequestPages(store.path,postgres_url)
+    link=urlsplit(pages.publish(outcome.decision_id,record,'2026-11-30T00:00:00Z'))
+    public_id=link.path.rsplit('/',1)[1];key=parse_qs(link.fragment)['key'][0]
+    reopened=RequestPages(store.path,postgres_url)
+    assert reopened.read(public_id,key)['outcome']['decision_id']==outcome.decision_id
+    assert reopened.read(public_id,'incorrect') is None

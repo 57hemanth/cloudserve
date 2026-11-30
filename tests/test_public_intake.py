@@ -8,17 +8,21 @@ from src.config import settings
 from src.decision_log import DecisionStore
 from src.public_intake import IntakeBudget,IntakeLimit
 from src.schemas import Outcome
+from src.ingest import normalise
 
 
 def intake_app(tmp_path,enabled=True,daily_limit=2):
     cfg=replace(settings,decision_db=tmp_path/'intake.db',database_url='',admin_token='private-operator-token',
                 public_tickets_enabled=enabled,public_daily_limit=daily_limit,public_minute_limit=6)
     calls=[]
+    store=DecisionStore(cfg.decision_db)
     def process(record):
         calls.append(record)
-        return Outcome(run_id='test-run',decision_id=record['ticket_id'],ticket_id=record['ticket_id'],
+        outcome=Outcome(run_id='test-run',decision_id=record['ticket_id'],ticket_id=record['ticket_id'],
                        channel=record['channel'],action='escalate',reason='Test double')
-    pipeline=SimpleNamespace(store=DecisionStore(cfg.decision_db),process=process)
+        store.write(normalise(record),outcome,'test','test')
+        return outcome
+    pipeline=SimpleNamespace(store=store,process=process)
     return create_app(cfg,pipeline),calls
 
 

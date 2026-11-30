@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from fastapi import Depends, FastAPI, HTTPException, Request
-from fastapi.responses import HTMLResponse, Response
+from fastapi.responses import HTMLResponse, Response, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from .config import ROOT, settings
@@ -15,6 +15,7 @@ from .schemas import Outcome
 from .reviews import Review, ReviewStore
 from .authoring import EffortEntry, EffortStore
 from .public_intake import IntakeBudget,IntakeLimit
+from .request_pages import RequestPages
 import csv
 import io
 import sqlite3
@@ -32,12 +33,17 @@ class PublicTicket(BaseModel):
     body: str=Field(min_length=1,max_length=6000)
 
 
+class PublicOutcome(Outcome):
+    request_url: str
+
+
 def create_app(config=settings, pipeline=None):
     @asynccontextmanager
     async def lifespan(app):
         app.state.pipeline = pipeline if pipeline is not None else Pipeline(config)
         app.state.reviews = ReviewStore(config.decision_db,config.database_url)
         app.state.effort = EffortStore(config.decision_db,config.database_url)
+        app.state.request_pages=RequestPages(config.decision_db,config.database_url)
         if config.public_tickets_enabled:
             app.state.intake_budget=IntakeBudget(config.decision_db,config.database_url,config.public_daily_limit,config.public_minute_limit)
         yield
@@ -69,7 +75,7 @@ def create_app(config=settings, pipeline=None):
         budget=request.app.state.intake_budget
         return {'enabled':True,'daily_limit':budget.daily_limit,'minute_limit':budget.minute_limit}
 
-    @app.post('/tickets/public',response_model=Outcome)
+    @app.post('/tickets/public',response_model=PublicOutcome)
     def public_ticket(record: PublicTicket,request: Request):
         if not config.public_tickets_enabled:raise HTTPException(404,'Public ticket intake is unavailable')
         try:request.app.state.intake_budget.reserve()
@@ -77,8 +83,29 @@ def create_app(config=settings, pipeline=None):
             raise HTTPException(429,str(exc),headers={'Retry-After':str(exc.retry_after)}) from None
         except Exception:
             raise HTTPException(503,'Support intake is temporarily unavailable. Please try again later.') from None
+        received_at=datetime.now(timezone.utc).isoformat()
         payload=record.model_dump()|{'ticket_id':'TICKET-'+str(uuid.uuid4())}
-        return ticket(payload,request)
+        outcome=ticket(payload,request)
+        try:
+            request_url=request.app.state.request_pages.publish(outcome['decision_id'],payload,received_at)
+        except Exception:
+            raise HTTPException(503,'Your response could not be saved for access. Please try again.') from None
+        return JSONResponse(outcome|{'request_url':request_url},headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer'})
+
+    @app.get('/requests/{public_id}',response_class=HTMLResponse)
+    def request_page(public_id: str):
+        return HTMLResponse((ROOT/'static/request.html').read_text(),headers={
+            'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow'})
+
+    @app.get('/api/requests/{public_id}')
+    def request_data(public_id: str,request: Request):
+        try:
+            data=request.app.state.request_pages.read(public_id,request.headers.get('x-ticket-key',''))
+        except Exception:
+            raise HTTPException(503,'This request is temporarily unavailable. Please try again later.',headers={'Cache-Control':'no-store'}) from None
+        if data is None:
+            raise HTTPException(404,'This request is unavailable. Use the complete private link.',headers={'Cache-Control':'no-store'})
+        return JSONResponse(data,headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow'})
 
     @app.get('/review', response_class=HTMLResponse)
     def review_page():
