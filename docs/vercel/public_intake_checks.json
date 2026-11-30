@@ -1,0 +1,22 @@
+{
+  "date_utc": "2026-11-30T12:49:59.417097+00:00",
+  "url": "https://cloudserve-delta.vercel.app",
+  "runtime_commit": "595da8b",
+  "deployment_id": "dpl_ErtpC1Vq44QkNBPfUZYXLgK9ztiA",
+  "public_ticket_intake_enabled": true,
+  "privileged_endpoints_require_auth": true,
+  "no_demo_wording": true,
+  "durable_decisions": [
+    {
+      "decision_id": "87b84a77-991b-4ebd-94a2-9dae0f06a565",
+      "action": "escalate",
+      "blocked": false
+    },
+    {
+      "decision_id": "373823a8-1ef9-43b5-8938-08dcfca82876",
+      "action": "escalate",
+      "blocked": true
+    }
+  ],
+  "success": true
+}

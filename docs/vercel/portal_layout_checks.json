@@ -1,0 +1,13 @@
+{
+  "responsive_widths_without_overflow": [
+    320,
+    375,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "safe_text_rendering": true,
+  "inline_code_formatting": true,
+  "fixture": "Synthetic response used only for browser rendering checks; no model/evaluation records changed."
+}

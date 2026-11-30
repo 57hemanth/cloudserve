@@ -1,0 +1,11 @@
+{
+  "desktop": true,
+  "mobile_390_no_overflow": true,
+  "public_live_gemini_reply": true,
+  "sources_visible": true,
+  "no_token_entry": true,
+  "clear_restores_empty_state": true,
+  "induced_rate_limit_preserves_input": true,
+  "retry_countdown_recovers": true,
+  "page_errors": []
+}
