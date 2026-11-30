@@ -55,7 +55,7 @@ def run(input_path, output_path, config=settings, split='development'):
     (outdir / 'metrics.md').write_text(markdown(m))
     # Two reviewers fill independent scores; the software never invents human labels.
     with (outdir / 'human_review.csv').open('w', newline='') as fh:
-        writer = csv.writer(fh)
+        writer = csv.writer(fh, lineterminator="\n")
         writer.writerow(['ticket_id','response','reviewer_1_supported','reviewer_2_supported','reviewer_1_score','reviewer_2_score','notes'])
         for o in [x for x in outcomes if x.response][:50]:
             writer.writerow([o.ticket_id, o.response, '', '', '', '', ''])
