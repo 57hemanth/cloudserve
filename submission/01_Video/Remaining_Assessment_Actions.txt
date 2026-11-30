@@ -1,0 +1,10 @@
+This is a draft submission package, not a claim that every human assessment requirement is complete.
+
+1. Record the genuine 18-22 minute author-on-camera MP4 using Recording_Instructions.md. No video is fabricated.
+2. Complete independent human quality review with two reviewers and report agreement.
+3. Enter actual human effort hours from contemporaneous records. No three-week time history is invented.
+4. Replace generic filenames with your confirmed FirstnameLastname and the required final archive name.
+5. Review the failed calibration condition and residual risks before any real pilot.
+6. Run the container and monitoring stack with Docker Engine started; no image build was possible here.
+7. A source snapshot commit is included for cloning. It is one honest current snapshot, not three weeks of history.
+8. Hidden assessment file was not supplied. It was run zero times; do not claim otherwise.

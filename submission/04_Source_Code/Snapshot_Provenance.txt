@@ -1,0 +1,3 @@
+One current local snapshot commit enables cloning the source archive. No prior three-week history was supplied or manufactured.
+Commit: 79c4e2c9c2f352eadbe14bf6398ea181b15ba120
+Packaging does not modify the original checkout or its Git history.

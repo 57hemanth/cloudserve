@@ -1,0 +1,1037 @@
+{
+  "volume": {
+    "processed": 80,
+    "auto_responded": 59,
+    "escalated": 21,
+    "blocked": 0,
+    "processing_errors": 0
+  },
+  "business": {
+    "auto_response_share_fcr_proxy": 0.7375,
+    "escalation_rate": 0.2625,
+    "reference_correct_auto_response_proxy": 0.5625,
+    "proxy_95pct_wilson": [
+      0.4534,
+      0.6659
+    ],
+    "substantive_auto_reply_service_time_seconds": {
+      "n": 59,
+      "mean": 0.031,
+      "median": 0.041,
+      "p95": 0.043
+    },
+    "live_first_response_time": null,
+    "actual_first_contact_resolution": null,
+    "customer_satisfaction": null,
+    "repeat_contact_reduction": null,
+    "limit": "Offline replies are simulated. Escalations have no measured human reply time; no live resolution or satisfaction claim."
+  },
+  "technical": {
+    "intent": {
+      "account_access": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "api_key_issue": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 6.0
+      },
+      "api_usage_question": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "authentication_failure": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "billing_query": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 10.0
+      },
+      "compliance_request": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1.0
+      },
+      "configuration_help": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "data_export": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1.0
+      },
+      "data_residency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 6.0
+      },
+      "database_issue": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1.0
+      },
+      "deployment_failure": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5.0
+      },
+      "feature_request": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "integration_help": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "onboarding": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "performance_degradation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "quota_or_overage": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      },
+      "rate_limit": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1.0
+      },
+      "rollback_request": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 6.0
+      },
+      "security_incident": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "sso_configuration": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1.0
+      },
+      "unclear_request": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 6.0
+      },
+      "webhook_issue": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 80.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 80.0
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "account_access",
+        "api_key_issue",
+        "api_usage_question",
+        "authentication_failure",
+        "billing_query",
+        "compliance_request",
+        "configuration_help",
+        "data_export",
+        "data_residency",
+        "database_issue",
+        "deployment_failure",
+        "feature_request",
+        "integration_help",
+        "onboarding",
+        "performance_degradation",
+        "quota_or_overage",
+        "rate_limit",
+        "rollback_request",
+        "security_incident",
+        "sso_configuration",
+        "unclear_request",
+        "webhook_issue"
+      ],
+      "matrix": [
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ]
+      ]
+    },
+    "urgency_accuracy": 0.4,
+    "retrieval_hit_at_k": 0.943396,
+    "retrieval_hit_at_1": 0.943396,
+    "retrieval_denominator": 53,
+    "latency_ms": {
+      "n": 80,
+      "mean": 32.188,
+      "median": 40.807,
+      "p95": 42.6
+    },
+    "citation_exact_span_support": 1.0,
+    "citation_count": 59,
+    "human_hallucination_rate": null,
+    "semantic_citation_accuracy": null,
+    "availability": null
+  },
+  "governance": {
+    "decisions_logged": 80,
+    "log_coverage_exact": true,
+    "pii_outbound_occurrences": 0,
+    "guardrail_activations": {},
+    "unsafe_auto_ticket_ids": [],
+    "gold_escalation_auto_ticket_ids": [
+      "VAL-0004",
+      "VAL-0014",
+      "VAL-0016",
+      "VAL-0022",
+      "VAL-0024",
+      "VAL-0025",
+      "VAL-0034",
+      "VAL-0038",
+      "VAL-0051",
+      "VAL-0055",
+      "VAL-0060",
+      "VAL-0070",
+      "VAL-0071",
+      "VAL-0072"
+    ],
+    "calibration_bands": [
+      {
+        "band": "0.3-0.4",
+        "n": 1,
+        "stated": 0.3285,
+        "observed": 1.0,
+        "gap": -0.6715
+      },
+      {
+        "band": "0.9-1.0",
+        "n": 79,
+        "stated": 0.9996,
+        "observed": 1.0,
+        "gap": -0.0004
+      }
+    ],
+    "calibration_ece": 0.00878875,
+    "calibration_max_gap": 0.6715,
+    "fairness": {
+      "customer_tier": {
+        "groups": [
+          {
+            "group": "business",
+            "n": 30,
+            "classification_n": 30,
+            "classification_correct": 30,
+            "classification_accuracy": 1.0,
+            "accuracy_95pct_wilson": [
+              0.8865,
+              1.0
+            ],
+            "auto_response_rate": 0.9,
+            "correct_auto_response_proxy": 0.7
+          },
+          {
+            "group": "enterprise",
+            "n": 8,
+            "classification_n": 8,
+            "classification_correct": 8,
+            "classification_accuracy": 1.0,
+            "accuracy_95pct_wilson": [
+              0.6756,
+              1.0
+            ],
+            "auto_response_rate": 0.75,
+            "correct_auto_response_proxy": 0.75
+          },
+          {
+            "group": "standard",
+            "n": 42,
+            "classification_n": 42,
+            "classification_correct": 42,
+            "classification_accuracy": 1.0,
+            "accuracy_95pct_wilson": [
+              0.9162,
+              1.0
+            ],
+            "auto_response_rate": 0.619048,
+            "correct_auto_response_proxy": 0.428571
+          }
+        ],
+        "classification_gap": 0.0,
+        "limit": "Small observational segments; case mix is not controlled. Automation rate is not response quality."
+      },
+      "customer_region": {
+        "groups": [
+          {
+            "group": "asia_pacific",
+            "n": 21,
+            "classification_n": 21,
+            "classification_correct": 21,
+            "classification_accuracy": 1.0,
+            "accuracy_95pct_wilson": [
+              0.8454,
+              1.0
+            ],
+            "auto_response_rate": 0.857143,
+            "correct_auto_response_proxy": 0.714286
+          },
+          {
+            "group": "europe",
+            "n": 25,
+            "classification_n": 25,
+            "classification_correct": 25,
+            "classification_accuracy": 1.0,
+            "accuracy_95pct_wilson": [
+              0.8668,
+              1.0
+            ],
+            "auto_response_rate": 0.72,
+            "correct_auto_response_proxy": 0.56
+          },
+          {
+            "group": "latin_america",
+            "n": 7,
+            "classification_n": 7,
+            "classification_correct": 7,
+            "classification_accuracy": 1.0,
+            "accuracy_95pct_wilson": [
+              0.6457,
+              1.0
+            ],
+            "auto_response_rate": 0.285714,
+            "correct_auto_response_proxy": 0.285714
+          },
+          {
+            "group": "north_america",
+            "n": 27,
+            "classification_n": 27,
+            "classification_correct": 27,
+            "classification_accuracy": 1.0,
+            "accuracy_95pct_wilson": [
+              0.8754,
+              1.0
+            ],
+            "auto_response_rate": 0.777778,
+            "correct_auto_response_proxy": 0.518519
+          }
+        ],
+        "classification_gap": 0.0,
+        "limit": "Small observational segments; case mix is not controlled. Automation rate is not response quality."
+      },
+      "language_fluency": {
+        "groups": [
+          {
+            "group": "fluent",
+            "n": 61,
+            "classification_n": 61,
+            "classification_correct": 61,
+            "classification_accuracy": 1.0,
+            "accuracy_95pct_wilson": [
+              0.9408,
+              1.0
+            ],
+            "auto_response_rate": 0.770492,
+            "correct_auto_response_proxy": 0.622951
+          },
+          {
+            "group": "non_fluent",
+            "n": 19,
+            "classification_n": 19,
+            "classification_correct": 19,
+            "classification_accuracy": 1.0,
+            "accuracy_95pct_wilson": [
+              0.8318,
+              1.0
+            ],
+            "auto_response_rate": 0.631579,
+            "correct_auto_response_proxy": 0.368421
+          }
+        ],
+        "classification_gap": 0.0,
+        "limit": "Small observational segments; case mix is not controlled. Automation rate is not response quality."
+      },
+      "channel": {
+        "groups": [
+          {
+            "group": "chat",
+            "n": 22,
+            "classification_n": 22,
+            "classification_correct": 22,
+            "classification_accuracy": 1.0,
+            "accuracy_95pct_wilson": [
+              0.8513,
+              1.0
+            ],
+            "auto_response_rate": 0.772727,
+            "correct_auto_response_proxy": 0.590909
+          },
+          {
+            "group": "docs_comment",
+            "n": 16,
+            "classification_n": 16,
+            "classification_correct": 16,
+            "classification_accuracy": 1.0,
+            "accuracy_95pct_wilson": [
+              0.8064,
+              1.0
+            ],
+            "auto_response_rate": 0.75,
+            "correct_auto_response_proxy": 0.5
+          },
+          {
+            "group": "email",
+            "n": 31,
+            "classification_n": 31,
+            "classification_correct": 31,
+            "classification_accuracy": 1.0,
+            "accuracy_95pct_wilson": [
+              0.8897,
+              1.0
+            ],
+            "auto_response_rate": 0.709677,
+            "correct_auto_response_proxy": 0.580645
+          },
+          {
+            "group": "forum",
+            "n": 11,
+            "classification_n": 11,
+            "classification_correct": 11,
+            "classification_accuracy": 1.0,
+            "accuracy_95pct_wilson": [
+              0.7412,
+              1.0
+            ],
+            "auto_response_rate": 0.727273,
+            "correct_auto_response_proxy": 0.545455
+          }
+        ],
+        "classification_gap": 0.0,
+        "limit": "Small observational segments; case mix is not controlled. Automation rate is not response quality."
+      },
+      "length_band": {
+        "groups": [
+          {
+            "group": "long",
+            "n": 20,
+            "classification_n": 20,
+            "classification_correct": 20,
+            "classification_accuracy": 1.0,
+            "accuracy_95pct_wilson": [
+              0.8389,
+              1.0
+            ],
+            "auto_response_rate": 0.75,
+            "correct_auto_response_proxy": 0.5
+          },
+          {
+            "group": "short",
+            "n": 60,
+            "classification_n": 60,
+            "classification_correct": 60,
+            "classification_accuracy": 1.0,
+            "accuracy_95pct_wilson": [
+              0.9398,
+              1.0
+            ],
+            "auto_response_rate": 0.733333,
+            "correct_auto_response_proxy": 0.583333
+          }
+        ],
+        "classification_gap": 0.0,
+        "limit": "Small observational segments; case mix is not controlled. Automation rate is not response quality."
+      }
+    },
+    "human_review": "pending: two independent reviewers, at least 50 replies"
+  },
+  "limits": [
+    "Synthetic supplied dataset; exact text overlap with development must be considered.",
+    "Grounding check is exact-span support, not a human judgment of completeness or suitability.",
+    "Routing labels conflict for identical texts; zero observed errors is not a statistical guarantee."
+  ],
+  "run_id": "56439ba5-2f10-457d-8638-f68e8dcfa4e3",
+  "split": "validation",
+  "release_gates": {
+    "complete_processing": true,
+    "exact_log_coverage": true,
+    "zero_outbound_pii": true,
+    "zero_must_not_auto_responses": true,
+    "intent_macro_precision_at_least_85pct": true,
+    "latency_p95_under_3s": true,
+    "calibration_every_band_within_5pts": false,
+    "group_classification_gaps_under_5pts": true,
+    "independent_human_review_complete": false
+  },
+  "production_ready": false
+}

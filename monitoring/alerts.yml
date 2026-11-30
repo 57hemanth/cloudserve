@@ -1,0 +1,17 @@
+groups:
+  - name: cloudserve
+    rules:
+      - alert: CloudServeUnavailable
+        expr: up{job="cloudserve"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "Support API unavailable; inspect health and keep automation off"}
+      - alert: CloudServeSlow
+        expr: histogram_quantile(0.95, sum(rate(cloudserve_latency_seconds_bucket[5m])) by (le)) > 3
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "Support p95 exceeds 3 seconds; inspect provider and retrieval"}
+      - alert: CloudServeGuardrailBlocks
+        expr: sum(increase(cloudserve_guardrail_blocks_total[5m])) > 0
+        labels: {severity: warning}
+        annotations: {summary: "A guardrail blocked output; inspect the redacted decision log"}

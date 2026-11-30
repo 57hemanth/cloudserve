@@ -1,0 +1,11 @@
+# Verification record
+
+2026-11-30. Native Python 3.11.14 on macOS. 52 tests pass in the original environment and in a newly created Python environment installed from requirements.lock. The installed package set passes uv pip check. Prompt lint reports zero errors/warnings; traceability reports an intact chain. Source syntax and credential-pattern verification pass.
+
+A clean source copy with no models, storage or virtual environment was bootstrapped in /tmp/cloudserve-rehearsal using a fresh 112-package environment. It trained only on development data, passed 52 tests and processed 500/500 development records with lexical retrieval and no provider. Its log is recorded in rehearsal-2026-11-30.md. A further packaged-source Git clone passed bootstrap, all 52 tests and the full 500-record offline development run after an ignore rule was corrected to retain prompts/build. These are clean-directory and clean-clone rehearsals on this computer, not a second physical machine or fabricated historical work.
+
+The native dense/extractive development run processed 500/500 with 500 logged decisions and no processing errors. The frozen validation run processed 80/80 with 80 logged decisions, 59 automatic simulated replies and 21 escalations. It was run once against validation, on 2026-11-30. Hidden assessment set: not supplied, zero runs. There is no live provider run without configured credentials.
+
+Browser form submission on http://127.0.0.1:8011 returned a grounded authentication reply with real DOC-AUTH-001#all citations. /ready returned true. Fifteen HTTP requests with three concurrent clients and forced reconnects returned 200 with no failures. Load client p50 13.48ms and p95 131.534ms; this small local drill is not an availability SLA. Port 8000 was already occupied by another local process, so the demo runs on 8011.
+
+Docker CLI exists, but its daemon is not running. Dockerfile, Compose and monitoring provisioning are provided; no container image build, Grafana startup or cloud deployment is claimed. No remote GitHub Actions run has occurred. Human semantic review and the validation calibration gate remain unmet. Result JSON and manifests are preserved under docs/results.

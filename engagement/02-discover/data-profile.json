@@ -1,0 +1,110 @@
+{
+  "tickets": 500,
+  "answerable": 357,
+  "expected_auto": 311,
+  "must_escalate": 87,
+  "unique_bodies": 216,
+  "channel": {
+    "chat": {
+      "n": 155,
+      "answerable": 119,
+      "historical_fcr": 0.44516129032258067,
+      "historical_csat": 2.7225806451612904,
+      "resolution_minutes": 426.7096774193548
+    },
+    "docs_comment": {
+      "n": 78,
+      "answerable": 48,
+      "historical_fcr": 0.34615384615384615,
+      "historical_csat": 3.1666666666666665,
+      "resolution_minutes": 514.6538461538462
+    },
+    "email": {
+      "n": 212,
+      "answerable": 153,
+      "historical_fcr": 0.4481132075471698,
+      "historical_csat": 3.080188679245283,
+      "resolution_minutes": 381.66037735849056
+    },
+    "forum": {
+      "n": 55,
+      "answerable": 37,
+      "historical_fcr": 0.509090909090909,
+      "historical_csat": 2.981818181818182,
+      "resolution_minutes": 430.07272727272726
+    }
+  },
+  "customer_tier": {
+    "business": {
+      "n": 164,
+      "answerable": 123,
+      "historical_fcr": 0.4817073170731707,
+      "historical_csat": 2.9146341463414633,
+      "resolution_minutes": 358.8048780487805
+    },
+    "enterprise": {
+      "n": 83,
+      "answerable": 59,
+      "historical_fcr": 0.37349397590361444,
+      "historical_csat": 3.0481927710843375,
+      "resolution_minutes": 483.69879518072287
+    },
+    "standard": {
+      "n": 253,
+      "answerable": 175,
+      "historical_fcr": 0.4308300395256917,
+      "historical_csat": 2.984189723320158,
+      "resolution_minutes": 442.12648221343875
+    }
+  },
+  "customer_region": {
+    "asia_pacific": {
+      "n": 119,
+      "answerable": 76,
+      "historical_fcr": 0.3949579831932773,
+      "historical_csat": 2.9411764705882355,
+      "resolution_minutes": 422.8487394957983
+    },
+    "europe": {
+      "n": 151,
+      "answerable": 115,
+      "historical_fcr": 0.4370860927152318,
+      "historical_csat": 3.006622516556291,
+      "resolution_minutes": 422.7880794701987
+    },
+    "latin_america": {
+      "n": 60,
+      "answerable": 43,
+      "historical_fcr": 0.38333333333333336,
+      "historical_csat": 2.7333333333333334,
+      "resolution_minutes": 458.81666666666666
+    },
+    "north_america": {
+      "n": 170,
+      "answerable": 123,
+      "historical_fcr": 0.48823529411764705,
+      "historical_csat": 3.0470588235294116,
+      "resolution_minutes": 406.8235294117647
+    }
+  },
+  "language_fluency": {
+    "fluent": {
+      "n": 380,
+      "answerable": 270,
+      "historical_fcr": 0.43157894736842106,
+      "historical_csat": 2.95,
+      "resolution_minutes": 407.6842105263158
+    },
+    "non_fluent": {
+      "n": 120,
+      "answerable": 87,
+      "historical_fcr": 0.4583333333333333,
+      "historical_csat": 3.0416666666666665,
+      "resolution_minutes": 466.075
+    }
+  },
+  "answerable_escalated": {
+    "n": 138,
+    "denominator": 281
+  }
+}
