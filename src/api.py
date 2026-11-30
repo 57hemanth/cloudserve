@@ -83,6 +83,13 @@ def create_app(config=settings, pipeline=None):
             raise HTTPException(429,str(exc),headers={'Retry-After':str(exc.retry_after)}) from None
         except Exception:
             raise HTTPException(503,'Support intake is temporarily unavailable. Please try again later.') from None
+        return save_request_page(record,request)
+
+    @app.post('/tickets/private',response_model=PublicOutcome,dependencies=[Depends(authorize)])
+    def private_ticket(record: PublicTicket,request: Request):
+        return save_request_page(record,request)
+
+    def save_request_page(record: PublicTicket,request: Request):
         received_at=datetime.now(timezone.utc).isoformat()
         payload=record.model_dump()|{'ticket_id':'TICKET-'+str(uuid.uuid4())}
         outcome=ticket(payload,request)

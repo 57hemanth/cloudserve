@@ -61,3 +61,17 @@ def test_link_write_failure_never_returns_an_unsaved_response(tmp_path):
         r=client.post('/tickets/public',json={'body':'Question'})
         assert r.status_code==503 and 'request_url' not in r.text
     assert len(calls)==1
+
+
+def test_private_portal_submission_requires_auth_and_opens_saved_page(tmp_path):
+    app,calls=intake_app(tmp_path,enabled=False)
+    with TestClient(app) as client:
+        payload={'subject':'Private support','body':'An internal request'}
+        assert client.post('/tickets/private',json=payload).status_code==401
+        headers={'Authorization':'Bearer private-operator-token'}
+        result=client.post('/tickets/private',json=payload,headers=headers)
+        assert result.status_code==200
+        _,public_id,key=split_link(result.json()['request_url'])
+        assert client.get('/api/requests/'+public_id,headers={'X-Ticket-Key':key}).json()['request']['subject']=='Private support'
+        legacy=client.post('/tickets',json={'ticket_id':'legacy-api','channel':'email','body':'Legacy API request'},headers=headers)
+        assert legacy.status_code==200 and 'request_url' not in legacy.json()
