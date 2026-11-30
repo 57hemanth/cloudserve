@@ -1,0 +1,23 @@
+{
+  "no_response_panel": true,
+  "focused_single_column_form": true,
+  "responsive_widths": [
+    320,
+    375,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "token_free_public_intake": true,
+  "induced_rate_limit_recovers": true,
+  "input_preserved_on_error": true,
+  "clear_resets_form": true,
+  "actual_submission_redirects_to_detail": true,
+  "detail_refresh_works": true,
+  "page_errors": [],
+  "url": "https://cloudserve-delta.vercel.app",
+  "runtime_commit": "abd87b1",
+  "deployment_id": "dpl_WCw5MsJDCdugh4c8rHuaTkv4G73n",
+  "python_tests_passed": 84
+}
