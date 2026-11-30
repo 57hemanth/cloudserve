@@ -61,9 +61,9 @@ PROVIDERS = {
 
 @dataclass
 class Settings:
-    demo_enabled: bool = field(default_factory=lambda: _bool('DEMO_ENABLED',False))
-    demo_daily_limit: int = field(default_factory=lambda: _int('DEMO_DAILY_LIMIT',50))
-    demo_minute_limit: int = field(default_factory=lambda: _int('DEMO_MINUTE_LIMIT',6))
+    public_tickets_enabled: bool = field(default_factory=lambda: _bool('PUBLIC_TICKETS_ENABLED',False))
+    public_daily_limit: int = field(default_factory=lambda: _int('PUBLIC_DAILY_LIMIT',50))
+    public_minute_limit: int = field(default_factory=lambda: _int('PUBLIC_MINUTE_LIMIT',6))
     database_url: str = field(default_factory=lambda: _env('DATABASE_URL'))
     readonly_dense_path: Path | None = None
     # paths
