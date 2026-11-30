@@ -1,0 +1,41 @@
+{
+  "escalation_cases": [
+    {
+      "rule": "confidence_floor",
+      "question_not_used_as_answer": true
+    },
+    {
+      "rule": "confidence_floor",
+      "question_not_used_as_answer": true
+    },
+    {
+      "rule": "uncertified_confidence",
+      "question_not_used_as_answer": true
+    },
+    {
+      "rule": "sensitive_text",
+      "question_not_used_as_answer": true
+    },
+    {
+      "rule": "no_evidence",
+      "question_not_used_as_answer": true
+    },
+    {
+      "rule": "kill_switch",
+      "question_not_used_as_answer": true
+    },
+    {
+      "rule": "instruction_integrity",
+      "question_not_used_as_answer": true
+    },
+    {
+      "rule": "eligible",
+      "question_not_used_as_answer": true
+    }
+  ],
+  "approved_answers_preserved": true,
+  "original_message_preserved": true,
+  "technical_reason_available_in_trace": true,
+  "mobile_no_overflow": true,
+  "fixture": "Synthetic browser responses used for UI regression checks; no model or human review results were invented."
+}

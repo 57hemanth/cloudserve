@@ -1,0 +1,13 @@
+{
+  "url": "https://cloudserve-delta.vercel.app",
+  "runtime_commit": "d21c826",
+  "deployment_id": "dpl_Dx3cC8LfcVsXZK8H4w9xtLLcyD85",
+  "actual_request_escalated": true,
+  "confidence": 0.6098,
+  "gemini_draft_created": false,
+  "question_only_in_original_message": true,
+  "clear_specialist_review_notice": true,
+  "copy_action_copies_notice": true,
+  "refresh_preserves_saved_outcome": true,
+  "private_access_key_not_recorded": true
+}
