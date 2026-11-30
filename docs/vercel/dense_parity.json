@@ -1,0 +1,7 @@
+{
+  "scope": "All 500 development tickets; both retrievers receive identical query text and intent labels to isolate backend equivalence. This is not a classification or held-out quality estimate.",
+  "cases": 500,
+  "ranked_passage_matches": 500,
+  "max_absolute_dense_score_difference": 1.0000000000287557e-06,
+  "new_validation_run": false
+}

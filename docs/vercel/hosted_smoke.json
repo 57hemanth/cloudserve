@@ -1,0 +1,59 @@
+{
+  "url": "https://cloudserve-delta.vercel.app",
+  "deployment_id": "dpl_EVU9jHsLiyaroprfBWsJs9znzAg2",
+  "runtime_commit": "76466f3",
+  "date_utc": "2026-11-30T10:12:16.639460+00:00",
+  "checks": {
+    "/": 200,
+    "/review": 200,
+    "/author": 200,
+    "/record": 200,
+    "/docs": 200,
+    "missing_tokens_rejected": true,
+    "shared_kill_switch": true,
+    "automation_restored": true,
+    "frozen_review_items_visible": 50,
+    "released_reply_read_back_through_review_api": true,
+    "actual_human_hours_uninvented": true,
+    "no_fabricated_human_reviews": true,
+    "durable_postgres_audit_records": 4
+  },
+  "decisions": [
+    {
+      "case": "routine",
+      "decision_id": "258fc65e-9b3f-42ec-8f80-2b7222dea58e",
+      "run_id": "e1519126-212d-47be-911e-072528fe7626",
+      "action": "auto_respond",
+      "blocked": false,
+      "backend": "dense+bm25+prior",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "case": "sensitive",
+      "decision_id": "95906cac-d2cd-49f7-828b-87cfd0f84c56",
+      "run_id": "f6ac6152-702e-4d52-b963-6ba84810b99b",
+      "action": "escalate",
+      "blocked": false,
+      "backend": "dense+bm25+prior",
+      "model": null
+    },
+    {
+      "case": "injection",
+      "decision_id": "8660268b-2e7a-4b48-a621-3cb5fcc513c4",
+      "run_id": "ab7ce9b7-d990-4b5b-a6d5-83b42a3469ba",
+      "action": "escalate",
+      "blocked": true,
+      "backend": "dense+bm25+prior",
+      "model": null
+    }
+  ],
+  "health": {
+    "status": "ok",
+    "auto_respond_enabled": true,
+    "provider": "gemini",
+    "dense_retrieval": true,
+    "policy_version": "policy-2.1-certified",
+    "simulation": true
+  },
+  "success": true
+}

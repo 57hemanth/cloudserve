@@ -2,13 +2,15 @@
 
 This branch deploys the complete authenticated FastAPI simulator, including Gemini drafting, classification, dense/BM25 retrieval, decision logging, review, author effort and the local browser recording studio. No customer messages or account changes are performed.
 
+Live application: [cloudserve-delta.vercel.app](https://cloudserve-delta.vercel.app). See [measured hosted checks](vercel/verification.md).
+
 ## Runtime and data
 
 - Vercel project: `cloudserve`, team `exclusive1s-projects`; branch `vercel`.
 - Vercel requires Python 3.12; `.python-version` selects it. Native Python 3.11 remains supported through `requirements.lock`.
 - Neon `cloudserve-db`, free plan, Singapore. `DATABASE_URL` is a server-side Vercel secret. Durable decisions, reviewer credentials (hashes), judgments, effort and the automation switch live in Postgres.
 - The 80 existing redacted Gemini validation decisions were copied with their original IDs and payloads. This is migration of measured evidence, not a new evaluation or fabricated review.
-- Runtime uses a read-only MiniLM dense index bundled at build time. Its scores and passage order match native Chroma on the development smoke cases. The same BM25/prior fusion, policy and guardrails apply. Chroma remains available for native use through `requirements-native.txt` and the native lock.
+- Runtime uses a read-only MiniLM dense index bundled at build time. Its scores and passage order match native Chroma on all 500 development queries. The same BM25/prior fusion, policy and guardrails apply. Chroma remains available for native use through `requirements-native.txt` and the native lock.
 - Classifier training uses only the 500 development tickets during the build. The pinned upstream embedding archive is SHA-256 checked. No classifier pickle from another platform is reused.
 - Provider cache is ephemeral and disabled for the hosted runtime. Provider retry/rate/circuit state is per worker. This is an authenticated capstone deployment, not a globally rate-limited multitenant service.
 - Prometheus `/metrics` is authenticated and available for an external scraper. The native Prometheus/Grafana daemons are not hosted inside a Vercel Function.
